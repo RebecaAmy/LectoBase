@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		03996CF9F0C0628CC2B2FDE5 /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = C523A4CC9A217AC66D260D70 /* Skill.swift */; };
 		1A8686915194F3976E076BA0 /* LetterGameRound.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30FB150AFEEA62E01F1730A /* LetterGameRound.swift */; };
+		1CD58528C27A627B16CDFA54 /* ProgressSeries.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D762031CF0DBF45207351C /* ProgressSeries.swift */; };
 		222898F0E4B281DBD8A21CA8 /* BackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62D96104CB9858EB89BF1E7E /* BackupTests.swift */; };
 		2A2398C4E468F796C4D4C00A /* LetterGameRoundTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62C4E352D527536E8DDD24D6 /* LetterGameRoundTests.swift */; };
 		302E75169FE592FBEA587C63 /* PatientRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD236E6903013266E0F132D /* PatientRules.swift */; };
@@ -18,6 +19,7 @@
 		404991CF872CD2C1181B1BB7 /* WordRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00317481DC686B462109CEB6 /* WordRules.swift */; };
 		40B0FDEC0F2F578A087D6FC7 /* WordPickerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8203D23A298F7861AC809B2 /* WordPickerTests.swift */; };
 		42307842F64181968A86FB2C /* StarterWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A560B61EB11BDE7A1A2372 /* StarterWords.swift */; };
+		426C76CA24EA9C871A3CF0D2 /* PatientProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5864D38A2F9215E8453A75 /* PatientProgressView.swift */; };
 		4998886DCA16C17EA8A54F04 /* PINPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F06DA9B0019ADCBB42952AC /* PINPad.swift */; };
 		4EEC67CF4095FFB531ED96C5 /* SessionRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FCAFA79357581B8AE39C3E5 /* SessionRecorderTests.swift */; };
 		509DF336D0EA401A56C0FF4A /* LectoBaseFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EB56391E6EBDE15CF927C0 /* LectoBaseFlowUITests.swift */; };
@@ -32,6 +34,7 @@
 		84422728B366395A9E08D251 /* Word.swift in Sources */ = {isa = PBXBuildFile; fileRef = C26318AF1A82E8AC36B634FA /* Word.swift */; };
 		8BEE58CA50CCC35143EAB99B /* WordPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A8A8933F857DCD23F512FFB /* WordPicker.swift */; };
 		9B0415288199E1F25C049628 /* AppModeModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32254F33840A9DA91B2E3F8E /* AppModeModelTests.swift */; };
+		9D159061B1937F71C0F174F3 /* ProgressSeriesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E70A4851B06C253496DCE8 /* ProgressSeriesTests.swift */; };
 		9E682601B9657247AFC902E8 /* ModelContainerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9021623BDE35E010814708D8 /* ModelContainerFactory.swift */; };
 		A2E7E56DC310205FF850F586 /* Patient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 092C3DEC0A203CA8F0955327 /* Patient.swift */; };
 		AA87EF14016362928462696C /* PatientRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634F248FAA426AC7C9472153 /* PatientRulesTests.swift */; };
@@ -111,12 +114,15 @@
 		C51E32AB7D36421CE7FD96D0 /* LetterPuzzle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterPuzzle.swift; sourceTree = "<group>"; };
 		C523A4CC9A217AC66D260D70 /* Skill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skill.swift; sourceTree = "<group>"; };
 		D288738CBAB0B19F5F07C64A /* SessionRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRecorder.swift; sourceTree = "<group>"; };
+		D5D762031CF0DBF45207351C /* ProgressSeries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressSeries.swift; sourceTree = "<group>"; };
 		D92B3B3C42273D9563CD54EC /* PINEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINEntryView.swift; sourceTree = "<group>"; };
 		DDD236E6903013266E0F132D /* PatientRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientRules.swift; sourceTree = "<group>"; };
 		E30FB150AFEEA62E01F1730A /* LetterGameRound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterGameRound.swift; sourceTree = "<group>"; };
 		E3C349460D1053E475D99B6A /* PatientFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientFormView.swift; sourceTree = "<group>"; };
+		E5E70A4851B06C253496DCE8 /* ProgressSeriesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressSeriesTests.swift; sourceTree = "<group>"; };
 		EEBFEB513A6C25047A7AAC26 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		F1EB56391E6EBDE15CF927C0 /* LectoBaseFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LectoBaseFlowUITests.swift; sourceTree = "<group>"; };
+		FC5864D38A2F9215E8453A75 /* PatientProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientProgressView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -137,6 +143,7 @@
 				C51E32AB7D36421CE7FD96D0 /* LetterPuzzle.swift */,
 				DDD236E6903013266E0F132D /* PatientRules.swift */,
 				93FF0EEE307906ACE125574B /* PINStore.swift */,
+				D5D762031CF0DBF45207351C /* ProgressSeries.swift */,
 				D288738CBAB0B19F5F07C64A /* SessionRecorder.swift */,
 				1A8A8933F857DCD23F512FFB /* WordPicker.swift */,
 				00317481DC686B462109CEB6 /* WordRules.swift */,
@@ -154,6 +161,7 @@
 				63C81AF88CD585AC96C4C824 /* ModelTests.swift */,
 				634F248FAA426AC7C9472153 /* PatientRulesTests.swift */,
 				A2924E5E9F7C9256E554E54F /* PINStoreTests.swift */,
+				E5E70A4851B06C253496DCE8 /* ProgressSeriesTests.swift */,
 				3AFE871AB458DA9E2913710B /* SeederTests.swift */,
 				8FCAFA79357581B8AE39C3E5 /* SessionRecorderTests.swift */,
 				997A111786645B8BA19A2E4F /* SmokeTests.swift */,
@@ -234,6 +242,7 @@
 				BBB5909019E97F32DF7FC14B /* LetterGame */,
 				37F1580260E971F420B45E6B /* Onboarding */,
 				2B9A9C487B380CA8C8879A6B /* Patients */,
+				FAED82B15036E05A016F3C48 /* Progress */,
 				76FC0AF4060B79E9F39953FF /* Skills */,
 			);
 			path = Features;
@@ -299,6 +308,14 @@
 				8123A9D5CDDFB4F3EED6A859 /* LetterTileView.swift */,
 			);
 			path = LetterGame;
+			sourceTree = "<group>";
+		};
+		FAED82B15036E05A016F3C48 /* Progress */ = {
+			isa = PBXGroup;
+			children = (
+				FC5864D38A2F9215E8453A75 /* PatientProgressView.swift */,
+			);
+			path = Progress;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -430,7 +447,9 @@
 				CC7F952E3851CBCDDEC6F240 /* PINStore.swift in Sources */,
 				A2E7E56DC310205FF850F586 /* Patient.swift in Sources */,
 				DCCD3E7B8AEDEC6A2E78BBA3 /* PatientFormView.swift in Sources */,
+				426C76CA24EA9C871A3CF0D2 /* PatientProgressView.swift in Sources */,
 				302E75169FE592FBEA587C63 /* PatientRules.swift in Sources */,
+				1CD58528C27A627B16CDFA54 /* ProgressSeries.swift in Sources */,
 				AC551FE7429279777F2525AF /* RootView.swift in Sources */,
 				EE57125166F6CF6CE13D7EF4 /* Seeder.swift in Sources */,
 				B8E974C469864B1A6FF2FC0F /* SessionRecorder.swift in Sources */,
@@ -462,6 +481,7 @@
 				71CD42C63F9535FB32669383 /* ModelTests.swift in Sources */,
 				3BD4303174BE8D04618B9FF2 /* PINStoreTests.swift in Sources */,
 				AA87EF14016362928462696C /* PatientRulesTests.swift in Sources */,
+				9D159061B1937F71C0F174F3 /* ProgressSeriesTests.swift in Sources */,
 				C35692D991B2F2DD04603DF0 /* SeederTests.swift in Sources */,
 				4EEC67CF4095FFB531ED96C5 /* SessionRecorderTests.swift in Sources */,
 				F39C9E4A5612CC8816C0AD5D /* SmokeTests.swift in Sources */,

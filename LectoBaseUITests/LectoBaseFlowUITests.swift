@@ -132,6 +132,29 @@ final class LectoBaseFlowUITests: XCTestCase {
         shot("09-resumen")
         app.buttons["Volver"].tap()
         XCTAssertTrue(app.staticTexts["Hola, Lucía"].waitForExistence(timeout: 2))
+
+        // A second session, skipping both words.
+        app.buttons["skill-ordenaLetras"].tap()
+        XCTAssertTrue(app.staticTexts["Palabra 1 de 2"].waitForExistence(timeout: 3))
+        app.buttons["Continuar"].tap()
+        app.buttons["Continuar"].tap()
+        XCTAssertTrue(app.staticTexts["0 de 2 correctas"].waitForExistence(timeout: 3))
+        app.buttons["Volver"].tap()
+
+        // Progress in Admin.
+        app.navigationBars.buttons.firstMatch.tap()
+        enterAdmin()
+        app.staticTexts["Lucía Pérez"].tap()
+        XCTAssertTrue(app.staticTexts["2 de 2 correctas · 1 sin pista"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["0 de 2 correctas · 0 sin pista"].exists)
+        XCTAssertEqual(app.staticTexts.matching(identifier: "Sin datos todavía").count, 3)
+        shot("10-progreso")
+
+        // Leaving the app locks Admin and returns to the patient list.
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(app.staticTexts["Lucía G."].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.staticTexts["Lucía Pérez"].exists)
     }
 
     func testExitWithoutSavingAndIncompleteWord() {
