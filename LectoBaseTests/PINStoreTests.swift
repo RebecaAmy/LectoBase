@@ -60,4 +60,29 @@ final class PINStoreTests: XCTestCase {
         try LaunchPreparation.run(context: context, pinStore: store)
         XCTAssertTrue(store.verify("4821"))
     }
+
+    /// Changing the PIN must update the Keychain item in place, never delete it
+    /// first: if the write then failed, there would be no PIN at all.
+    func testKeychainChangeUpdatesInPlace() throws {
+        let service = "com.lectobase.app.pin.tests.update"
+        let store = KeychainPINStore(service: service)
+        store.clear()
+        try store.setPIN("1111")
+        let created = try XCTUnwrap(creationDate(service: service))
+        Thread.sleep(forTimeInterval: 1.2)
+        try store.setPIN("2222")
+        XCTAssertEqual(creationDate(service: service), created, "item was deleted and re-added")
+        XCTAssertTrue(store.verify("2222"))
+        store.clear()
+    }
+
+    private func creationDate(service: String) -> Date? {
+        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                    kSecAttrService as String: service,
+                                    kSecReturnAttributes as String: true,
+                                    kSecMatchLimit as String: kSecMatchLimitOne]
+        var result: AnyObject?
+        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess else { return nil }
+        return (result as? [String: Any])?[kSecAttrCreationDate as String] as? Date
+    }
 }

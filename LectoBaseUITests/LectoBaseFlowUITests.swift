@@ -264,4 +264,40 @@ final class LectoBaseFlowUITests: XCTestCase {
         app.buttons["skill-ordenaLetras"].tap()
         XCTAssertTrue(app.staticTexts["Añade palabras en Admin para jugar."].waitForExistence(timeout: 2))
     }
+
+    /// Leaving the app must close every Admin sheet and alert, not just pushed screens.
+    func testBackgroundClosesAdminSheetsAndAlerts() {
+        enterPIN("1234"); enterPIN("1234")
+        enterAdmin()
+        createPatient(first: "Nora", last: "Sanz", age: "5")
+        XCTAssertTrue(app.staticTexts["Nora Sanz"].waitForExistence(timeout: 3))
+
+        // Edit form open → background → reopen.
+        app.staticTexts["Nora Sanz"].press(forDuration: 1.2)
+        app.buttons["Editar"].tap()
+        XCTAssertTrue(app.textFields["Apellido"].waitForExistence(timeout: 2))
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(app.staticTexts["Nora"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.textFields["Apellido"].exists, "edit form still open in Paciente mode")
+
+        // Delete alert open → background → reopen.
+        enterAdmin()
+        app.staticTexts["Nora Sanz"].press(forDuration: 1.2)
+        app.buttons["Eliminar"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 2))
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(app.staticTexts["Nora"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.alerts.firstMatch.exists, "delete alert still open in Paciente mode")
+
+        // New-patient form open → background → reopen.
+        enterAdmin()
+        app.buttons["Nuevo paciente"].tap()
+        XCTAssertTrue(app.textFields["Apellido"].waitForExistence(timeout: 2))
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(app.staticTexts["Nora"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.textFields["Apellido"].exists, "new-patient form still open in Paciente mode")
+    }
 }

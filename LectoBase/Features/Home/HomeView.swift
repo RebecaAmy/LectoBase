@@ -10,6 +10,7 @@ struct HomeView: View {
     @State private var showNewPatient = false
     @State private var editing: Patient?
     @State private var deleting: Patient?
+    @Environment(\.scenePhase) private var scenePhase
 
     private var modeBinding: Binding<AppMode> {
         Binding(
@@ -60,6 +61,20 @@ struct HomeView: View {
                     }
                 }
             }
+        }
+        .onChange(of: appMode.mode) { _, mode in
+            // Leaving Admin (e.g. the iPad was locked) closes every Admin form and alert,
+            // so a child never sees patient data or a pending "Eliminar".
+            if mode == .paciente {
+                showNewPatient = false
+                editing = nil
+                deleting = nil
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // An alert can't be closed once the app is in the background, so the
+            // delete confirmation is cancelled as soon as the app starts to leave.
+            if phase != .active { deleting = nil }
         }
         .sheet(isPresented: $showPIN) { PINEntryView() }
         .sheet(isPresented: $showNewPatient) { PatientFormView(patient: nil) }

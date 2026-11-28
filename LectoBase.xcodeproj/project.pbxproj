@@ -24,6 +24,7 @@
 		42307842F64181968A86FB2C /* StarterWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A560B61EB11BDE7A1A2372 /* StarterWords.swift */; };
 		426C76CA24EA9C871A3CF0D2 /* PatientProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5864D38A2F9215E8453A75 /* PatientProgressView.swift */; };
 		4998886DCA16C17EA8A54F04 /* PINPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F06DA9B0019ADCBB42952AC /* PINPad.swift */; };
+		4EA23282B4D5729B8CA2E190 /* DropTargeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = C09AC4B058DFC2ECAB507A0A /* DropTargeting.swift */; };
 		4EEC67CF4095FFB531ED96C5 /* SessionRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FCAFA79357581B8AE39C3E5 /* SessionRecorderTests.swift */; };
 		509DF336D0EA401A56C0FF4A /* LectoBaseFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EB56391E6EBDE15CF927C0 /* LectoBaseFlowUITests.swift */; };
 		509E4BBC88144A9807FE94AF /* LetterTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8123A9D5CDDFB4F3EED6A859 /* LetterTileView.swift */; };
@@ -41,6 +42,7 @@
 		9B0415288199E1F25C049628 /* AppModeModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32254F33840A9DA91B2E3F8E /* AppModeModelTests.swift */; };
 		9D159061B1937F71C0F174F3 /* ProgressSeriesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E70A4851B06C253496DCE8 /* ProgressSeriesTests.swift */; };
 		9E682601B9657247AFC902E8 /* ModelContainerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9021623BDE35E010814708D8 /* ModelContainerFactory.swift */; };
+		9F1ECCE7CD06558738CF7723 /* DropTargetingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F17F7AFE5064B1EED09425 /* DropTargetingTests.swift */; };
 		A2E7E56DC310205FF850F586 /* Patient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 092C3DEC0A203CA8F0955327 /* Patient.swift */; };
 		AA87EF14016362928462696C /* PatientRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634F248FAA426AC7C9472153 /* PatientRulesTests.swift */; };
 		AC551FE7429279777F2525AF /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2713934E00DCB43B9158F003 /* RootView.swift */; };
@@ -81,6 +83,7 @@
 		00317481DC686B462109CEB6 /* WordRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordRules.swift; sourceTree = "<group>"; };
 		07A759BC8D4BA3C3A463CB9C /* LectoBaseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LectoBaseApp.swift; sourceTree = "<group>"; };
 		092C3DEC0A203CA8F0955327 /* Patient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Patient.swift; sourceTree = "<group>"; };
+		16F17F7AFE5064B1EED09425 /* DropTargetingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropTargetingTests.swift; sourceTree = "<group>"; };
 		1A8A8933F857DCD23F512FFB /* WordPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordPicker.swift; sourceTree = "<group>"; };
 		1F8224563B71BA4630878332 /* LetterPuzzleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterPuzzleTests.swift; sourceTree = "<group>"; };
 		2713934E00DCB43B9158F003 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -117,6 +120,7 @@
 		A78677DC2B4DD3AB0A681383 /* LectoBaseUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LectoBaseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B8203D23A298F7861AC809B2 /* WordPickerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordPickerTests.swift; sourceTree = "<group>"; };
 		BFF332C4D0C02FDF4B0DBE6B /* Backup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backup.swift; sourceTree = "<group>"; };
+		C09AC4B058DFC2ECAB507A0A /* DropTargeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropTargeting.swift; sourceTree = "<group>"; };
 		C26318AF1A82E8AC36B634FA /* Word.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Word.swift; sourceTree = "<group>"; };
 		C4A560B61EB11BDE7A1A2372 /* StarterWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterWords.swift; sourceTree = "<group>"; };
 		C51E32AB7D36421CE7FD96D0 /* LetterPuzzle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterPuzzle.swift; sourceTree = "<group>"; };
@@ -149,6 +153,7 @@
 			children = (
 				9393DD7A0511186903152DA1 /* AppModeModel.swift */,
 				BFF332C4D0C02FDF4B0DBE6B /* Backup.swift */,
+				C09AC4B058DFC2ECAB507A0A /* DropTargeting.swift */,
 				E30FB150AFEEA62E01F1730A /* LetterGameRound.swift */,
 				C51E32AB7D36421CE7FD96D0 /* LetterPuzzle.swift */,
 				DDD236E6903013266E0F132D /* PatientRules.swift */,
@@ -166,6 +171,7 @@
 			children = (
 				32254F33840A9DA91B2E3F8E /* AppModeModelTests.swift */,
 				62D96104CB9858EB89BF1E7E /* BackupTests.swift */,
+				16F17F7AFE5064B1EED09425 /* DropTargetingTests.swift */,
 				62C4E352D527536E8DDD24D6 /* LetterGameRoundTests.swift */,
 				1F8224563B71BA4630878332 /* LetterPuzzleTests.swift */,
 				63C81AF88CD585AC96C4C824 /* ModelTests.swift */,
@@ -458,6 +464,7 @@
 				3E7DBEC433D9E8FBB33C1EAC /* BackupSection.swift in Sources */,
 				6E8D52050102D773F9E75843 /* ChangePINView.swift in Sources */,
 				7C04481CA4AE529428D617C1 /* CreatePINView.swift in Sources */,
+				4EA23282B4D5729B8CA2E190 /* DropTargeting.swift in Sources */,
 				DCD38849EE374B0CDEAD63E2 /* ExerciseSession.swift in Sources */,
 				B1464E044049E4C9A7D333E5 /* HomeView.swift in Sources */,
 				83AA6FF4F694A7F02086EA27 /* LectoBaseApp.swift in Sources */,
@@ -504,6 +511,7 @@
 			files = (
 				9B0415288199E1F25C049628 /* AppModeModelTests.swift in Sources */,
 				222898F0E4B281DBD8A21CA8 /* BackupTests.swift in Sources */,
+				9F1ECCE7CD06558738CF7723 /* DropTargetingTests.swift in Sources */,
 				2A2398C4E468F796C4D4C00A /* LetterGameRoundTests.swift in Sources */,
 				7A5230B3DC878498D47C91B0 /* LetterPuzzleTests.swift in Sources */,
 				71CD42C63F9535FB32669383 /* ModelTests.swift in Sources */,

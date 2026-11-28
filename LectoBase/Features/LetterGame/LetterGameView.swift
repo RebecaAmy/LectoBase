@@ -78,6 +78,7 @@ struct LetterGameView: View {
             .frame(maxWidth: .infinity)
             .coordinateSpace(name: space)
             .id(round.currentIndex)
+            .onChange(of: round.currentIndex) { slotFrames = [:] }
         }
     }
 
@@ -141,18 +142,11 @@ struct LetterGameView: View {
     private func drop(tileID: Int, at point: CGPoint, moved: CGSize) {
         defer { drag = nil }
         guard abs(moved.width) + abs(moved.height) > 4 else { return }
-        let target = slotFrames
-            .filter { $0.value.insetBy(dx: -16, dy: -24).contains(point) }
-            .min { distance($0.value, point) < distance($1.value, point) }?.key
-        if let target {
+        if let target = DropTargeting.slot(at: point, frames: slotFrames, slotCount: round.current.slots.count) {
             round.place(tileID: tileID, inSlot: target)
         } else if let from = round.current.slots.firstIndex(of: tileID) {
             round.removeTile(fromSlot: from)
         }
-    }
-
-    private func distance(_ rect: CGRect, _ p: CGPoint) -> CGFloat {
-        hypot(rect.midX - p.x, rect.midY - p.y)
     }
 
     private var buttons: some View {

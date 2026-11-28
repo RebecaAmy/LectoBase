@@ -30,10 +30,15 @@ struct ChangePINView: View {
                 case .new:
                     newPIN = pin; step = .repeatNew; message = nil
                 case .repeatNew:
-                    if pin == newPIN, (try? appMode.changePIN(to: pin)) != nil {
-                        dismiss()
-                    } else {
+                    guard pin == newPIN else {
                         step = .new; newPIN = ""; message = "Los PIN no coinciden."
+                        return
+                    }
+                    do {
+                        try appMode.changePIN(to: pin)
+                        dismiss()
+                    } catch {
+                        step = .new; newPIN = ""; message = "No se pudo guardar el PIN. Inténtalo de nuevo."
                     }
                 }
             }

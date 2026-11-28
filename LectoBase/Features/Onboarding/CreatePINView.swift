@@ -19,7 +19,12 @@ struct CreatePINView: View {
                    message: message) { pin in
                 if let first = firstPIN {
                     if first == pin {
-                        try? appMode.createPIN(pin)
+                        do {
+                            try appMode.createPIN(pin)
+                        } catch {
+                            firstPIN = nil
+                            message = "No se pudo guardar el PIN. Inténtalo de nuevo."
+                        }
                     } else {
                         firstPIN = nil
                         message = "Los PIN no coinciden."

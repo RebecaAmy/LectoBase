@@ -66,13 +66,17 @@ final class KeychainPINStore: PINStore {
 
     var hasPIN: Bool { readRecord() != nil }
 
+    /// Updates the existing item in place (never delete-then-add), so a failed
+    /// write leaves the old PIN working.
     func setPIN(_ pin: String) throws {
         let record = try PINRules.makeRecord(for: pin)
-        clear()
-        var item = baseQuery
-        item[kSecValueData as String] = record
-        item[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
-        let status = SecItemAdd(item as CFDictionary, nil)
+        var status = SecItemUpdate(baseQuery as CFDictionary, [kSecValueData as String: record] as CFDictionary)
+        if status == errSecItemNotFound {
+            var item = baseQuery
+            item[kSecValueData as String] = record
+            item[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+            status = SecItemAdd(item as CFDictionary, nil)
+        }
         guard status == errSecSuccess else {
             throw NSError(domain: NSOSStatusErrorDomain, code: Int(status))
         }
