@@ -31,8 +31,3 @@ struct RootView: View {
         }
     }
 }
-
-// Placeholders replaced in later tasks.
-struct SettingsView: View {
-    var body: some View { Text("Ajustes") }
-}

@@ -42,4 +42,16 @@ final class AppModeModelTests: XCTestCase {
         XCTAssertEqual(m.mode, .paciente)
         XCTAssertTrue(m.requestAdmin(pin: "1357"))
     }
+
+    func testChangePINRequiresCurrentPIN() throws {
+        let m = try makeModel()
+        XCTAssertFalse(m.isCurrentPIN("0000"))
+        XCTAssertTrue(m.isCurrentPIN("4821"))
+        try m.changePIN(to: "2468")
+        m.switchToPaciente()
+        XCTAssertFalse(m.requestAdmin(pin: "4821"))
+        XCTAssertTrue(m.requestAdmin(pin: "2468"))
+        XCTAssertThrowsError(try m.changePIN(to: "12"))
+        XCTAssertTrue(m.isCurrentPIN("2468"), "a rejected new PIN keeps the old one")
+    }
 }

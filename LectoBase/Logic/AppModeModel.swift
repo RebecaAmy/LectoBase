@@ -32,6 +32,15 @@ final class AppModeModel {
         return true
     }
 
+    func isCurrentPIN(_ pin: String) -> Bool {
+        pinStore.verify(pin)
+    }
+
+    /// Replaces the PIN. An invalid new PIN throws and leaves the old one in place.
+    func changePIN(to newPIN: String) throws {
+        try pinStore.setPIN(newPIN)
+    }
+
     func switchToPaciente() {
         mode = .paciente
     }

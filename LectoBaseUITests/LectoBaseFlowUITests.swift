@@ -180,4 +180,88 @@ final class LectoBaseFlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["0 de 2 correctas"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.staticTexts["No se usó ninguna pista."].exists)
     }
+
+    func testSettings() {
+        enterPIN("1234"); enterPIN("1234")
+        enterAdmin()
+        createPatient(first: "Sara", last: "Ruiz", age: "6")
+        app.buttons["Ajustes"].tap()
+        XCTAssertTrue(app.staticTexts["Palabras por sesión: 10"].waitForExistence(timeout: 3))
+
+        // Add a word (normalised to uppercase) and reject a duplicate.
+        app.buttons["Lista de palabras (2)"].tap()
+        app.buttons["Añadir palabra"].tap()
+        app.textFields["Palabra"].tap(); app.textFields["Palabra"].typeText("camión")
+        app.textFields["Toca y elige un emoji"].tap(); app.textFields["Toca y elige un emoji"].typeText("🚚")
+        shot("11-nueva-palabra")
+        app.buttons["Guardar"].tap()
+        XCTAssertTrue(app.staticTexts["CAMIÓN"].waitForExistence(timeout: 2))
+        app.buttons["Añadir palabra"].tap()
+        app.textFields["Palabra"].tap(); app.textFields["Palabra"].typeText("sol")
+        app.textFields["Toca y elige un emoji"].tap(); app.textFields["Toca y elige un emoji"].typeText("🌞")
+        app.buttons["Guardar"].tap()
+        XCTAssertTrue(app.staticTexts["Esa palabra ya está en la lista."].waitForExistence(timeout: 2))
+        app.buttons["Cancelar"].tap()
+        shot("12-lista-palabras")
+        app.navigationBars.buttons.firstMatch.tap()
+
+        // Words per session.
+        XCTAssertTrue(app.staticTexts["Lista de palabras (3)"].waitForExistence(timeout: 2) || app.buttons["Lista de palabras (3)"].exists)
+        let stepper = app.steppers.firstMatch
+        for _ in 0..<9 { stepper.buttons.element(boundBy: 0).tap() }
+        XCTAssertTrue(app.staticTexts["Palabras por sesión: 1"].waitForExistence(timeout: 2))
+
+        // Change PIN.
+        app.buttons["Cambiar PIN"].tap()
+        enterPIN("1111")
+        XCTAssertTrue(app.staticTexts["PIN incorrecto"].waitForExistence(timeout: 2))
+        enterPIN("1234"); enterPIN("5678"); enterPIN("5678")
+        XCTAssertFalse(app.staticTexts["Repite el PIN nuevo"].waitForExistence(timeout: 1))
+
+        // Export opens the share sheet.
+        app.buttons["Exportar copia"].tap()
+        let sheetTitle = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'LectoBase-copia'")).firstMatch
+        XCTAssertTrue(sheetTitle.waitForExistence(timeout: 5), "share sheet with the backup file")
+        shot("13-exportar")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.05)).tap()
+        sleep(1)
+        if sheetTitle.exists { app.swipeDown(velocity: .fast) }
+        shot("14-ajustes")
+
+        // A session now has 1 word; the new PIN unlocks Admin.
+        app.navigationBars.buttons.firstMatch.tap()
+        app.segmentedControls.buttons["Paciente"].tap()
+        app.staticTexts["Sara"].tap()
+        app.buttons["skill-ordenaLetras"].tap()
+        XCTAssertTrue(app.staticTexts["Palabra 1 de 1"].waitForExistence(timeout: 3))
+        app.buttons["Salir"].tap(); app.alerts.buttons["Salir"].tap()
+        XCTAssertTrue(app.staticTexts["Hola, Sara"].waitForExistence(timeout: 3))
+        sleep(1)
+        app.navigationBars.buttons.firstMatch.tap()
+        app.segmentedControls.buttons["Admin"].tap()
+        enterPIN("1234")
+        XCTAssertTrue(app.staticTexts["PIN incorrecto"].waitForExistence(timeout: 2))
+        enterPIN("5678")
+        XCTAssertTrue(app.buttons["Nuevo paciente"].waitForExistence(timeout: 2))
+    }
+
+    func testNoWordsShowsMessage() {
+        enterPIN("1234"); enterPIN("1234")
+        enterAdmin()
+        createPatient(first: "Leo", last: "Mar", age: "8")
+        app.buttons["Ajustes"].tap()
+        app.buttons["Lista de palabras (2)"].tap()
+        for _ in 0..<2 {
+            app.cells.firstMatch.swipeLeft()
+            XCTAssertTrue(app.buttons["Eliminar"].waitForExistence(timeout: 2))
+            app.buttons["Eliminar"].tap()
+        }
+        XCTAssertTrue(app.staticTexts["No hay palabras. Añade alguna para poder jugar."].waitForExistence(timeout: 2))
+        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons.firstMatch.tap()
+        app.segmentedControls.buttons["Paciente"].tap()
+        app.staticTexts["Leo"].tap()
+        app.buttons["skill-ordenaLetras"].tap()
+        XCTAssertTrue(app.staticTexts["Añade palabras en Admin para jugar."].waitForExistence(timeout: 2))
+    }
 }
