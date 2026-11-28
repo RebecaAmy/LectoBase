@@ -7,9 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		03996CF9F0C0628CC2B2FDE5 /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = C523A4CC9A217AC66D260D70 /* Skill.swift */; };
+		32F98111A451F01FCBE330F7 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBFEB513A6C25047A7AAC26 /* AppSettings.swift */; };
+		71CD42C63F9535FB32669383 /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63C81AF88CD585AC96C4C824 /* ModelTests.swift */; };
 		83AA6FF4F694A7F02086EA27 /* LectoBaseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A759BC8D4BA3C3A463CB9C /* LectoBaseApp.swift */; };
+		84422728B366395A9E08D251 /* Word.swift in Sources */ = {isa = PBXBuildFile; fileRef = C26318AF1A82E8AC36B634FA /* Word.swift */; };
+		9E682601B9657247AFC902E8 /* ModelContainerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9021623BDE35E010814708D8 /* ModelContainerFactory.swift */; };
+		A2E7E56DC310205FF850F586 /* Patient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 092C3DEC0A203CA8F0955327 /* Patient.swift */; };
 		AC551FE7429279777F2525AF /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2713934E00DCB43B9158F003 /* RootView.swift */; };
 		D021D12356F8CD0068DB3C12 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 272B787E15CF9CE6163D1C9A /* Assets.xcassets */; };
+		DCD38849EE374B0CDEAD63E2 /* ExerciseSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72676DF8C0C27A09FFF56E8C /* ExerciseSession.swift */; };
 		F39C9E4A5612CC8816C0AD5D /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 997A111786645B8BA19A2E4F /* SmokeTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -25,18 +32,26 @@
 
 /* Begin PBXFileReference section */
 		07A759BC8D4BA3C3A463CB9C /* LectoBaseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LectoBaseApp.swift; sourceTree = "<group>"; };
+		092C3DEC0A203CA8F0955327 /* Patient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Patient.swift; sourceTree = "<group>"; };
 		2713934E00DCB43B9158F003 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		272B787E15CF9CE6163D1C9A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		317151D0D64418ED9DD692A6 /* LectoBase.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LectoBase.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		63C81AF88CD585AC96C4C824 /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
+		72676DF8C0C27A09FFF56E8C /* ExerciseSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseSession.swift; sourceTree = "<group>"; };
 		75987763E3EB5C58C3EBB4CD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		854421E2198648A39305FB27 /* LectoBaseTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LectoBaseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9021623BDE35E010814708D8 /* ModelContainerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelContainerFactory.swift; sourceTree = "<group>"; };
 		997A111786645B8BA19A2E4F /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
+		C26318AF1A82E8AC36B634FA /* Word.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Word.swift; sourceTree = "<group>"; };
+		C523A4CC9A217AC66D260D70 /* Skill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skill.swift; sourceTree = "<group>"; };
+		EEBFEB513A6C25047A7AAC26 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		20F219E38D7F1CC88D4284C6 /* LectoBaseTests */ = {
 			isa = PBXGroup;
 			children = (
+				63C81AF88CD585AC96C4C824 /* ModelTests.swift */,
 				997A111786645B8BA19A2E4F /* SmokeTests.swift */,
 			);
 			path = LectoBaseTests;
@@ -77,11 +92,25 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		5EB94CBE4E841C9487145401 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				EEBFEB513A6C25047A7AAC26 /* AppSettings.swift */,
+				72676DF8C0C27A09FFF56E8C /* ExerciseSession.swift */,
+				9021623BDE35E010814708D8 /* ModelContainerFactory.swift */,
+				092C3DEC0A203CA8F0955327 /* Patient.swift */,
+				C523A4CC9A217AC66D260D70 /* Skill.swift */,
+				C26318AF1A82E8AC36B634FA /* Word.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
 		5F60B6433012086736416C1B /* LectoBase */ = {
 			isa = PBXGroup;
 			children = (
 				75987763E3EB5C58C3EBB4CD /* Info.plist */,
 				28C64192CFB7855DB5C7397E /* App */,
+				5EB94CBE4E841C9487145401 /* Model */,
 				2CA75C27D421319886819609 /* Resources */,
 			);
 			path = LectoBase;
@@ -176,8 +205,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				32F98111A451F01FCBE330F7 /* AppSettings.swift in Sources */,
+				DCD38849EE374B0CDEAD63E2 /* ExerciseSession.swift in Sources */,
 				83AA6FF4F694A7F02086EA27 /* LectoBaseApp.swift in Sources */,
+				9E682601B9657247AFC902E8 /* ModelContainerFactory.swift in Sources */,
+				A2E7E56DC310205FF850F586 /* Patient.swift in Sources */,
 				AC551FE7429279777F2525AF /* RootView.swift in Sources */,
+				03996CF9F0C0628CC2B2FDE5 /* Skill.swift in Sources */,
+				84422728B366395A9E08D251 /* Word.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -185,6 +220,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				71CD42C63F9535FB32669383 /* ModelTests.swift in Sources */,
 				F39C9E4A5612CC8816C0AD5D /* SmokeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
