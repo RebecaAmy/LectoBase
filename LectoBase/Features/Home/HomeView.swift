@@ -52,8 +52,11 @@ struct HomeView: View {
                     Button {
                         showNewPatient = true
                     } label: {
-                        Label("Nuevo paciente", systemImage: "person.badge.plus")
-                            .labelStyle(.titleAndIcon)
+                        HStack(spacing: 6) {
+                            Image(systemName: "person.badge.plus")
+                            Text("Nuevo paciente")
+                        }
+                        .padding(.horizontal, 6)
                     }
                 }
             }
@@ -61,10 +64,9 @@ struct HomeView: View {
         .sheet(isPresented: $showPIN) { PINEntryView() }
         .sheet(isPresented: $showNewPatient) { PatientFormView(patient: nil) }
         .sheet(item: $editing) { PatientFormView(patient: $0) }
-        .confirmationDialog(
+        .alert(
             deleting.map { "¿Eliminar a \($0.fullName)? Se borrará también todo su historial." } ?? "",
-            isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
-            titleVisibility: .visible
+            isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })
         ) {
             Button("Eliminar", role: .destructive) {
                 if let p = deleting {

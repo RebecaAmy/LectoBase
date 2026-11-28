@@ -49,12 +49,27 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/LectoBase.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LectoBase"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  LectoBaseUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: LectoBaseUITests
+    dependencies:
+      - target: LectoBase
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lectobase.app.uitests
+        TARGETED_DEVICE_FAMILY: "2"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: LectoBase
 schemes:
   LectoBase:
     build:
       targets:
         LectoBase: all
         LectoBaseTests: [test]
+        LectoBaseUITests: [test]
     test:
       targets:
         - LectoBaseTests
+        - LectoBaseUITests

@@ -36,6 +36,20 @@
                ReferencedContainer = "container:LectoBase.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "E9B8C11667F9E5D1916C29D3"
+               BuildableName = "LectoBaseUITests.xctest"
+               BlueprintName = "LectoBaseUITests"
+               ReferencedContainer = "container:LectoBase.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -62,6 +76,17 @@
                BlueprintIdentifier = "FD3EDBAE961C89F7367D0883"
                BuildableName = "LectoBaseTests.xctest"
                BlueprintName = "LectoBaseTests"
+               ReferencedContainer = "container:LectoBase.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "E9B8C11667F9E5D1916C29D3"
+               BuildableName = "LectoBaseUITests.xctest"
+               BlueprintName = "LectoBaseUITests"
                ReferencedContainer = "container:LectoBase.xcodeproj">
             </BuildableReference>
          </TestableReference>

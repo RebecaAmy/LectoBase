@@ -33,11 +33,6 @@ struct RootView: View {
 }
 
 // Placeholders replaced in later tasks.
-struct SkillCardsView: View {
-    let patient: Patient
-    var body: some View { Text("Hola, \(patient.displayName)") }
-}
-
 struct PatientProgressView: View {
     let patient: Patient
     var body: some View { Text(patient.fullName) }

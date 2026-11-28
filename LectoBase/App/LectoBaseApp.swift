@@ -8,16 +8,35 @@ struct LectoBaseApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+        let uiTesting = Self.isUITesting
         let container: ModelContainer
         do {
-            container = try ModelContainerFactory.make()
+            container = try ModelContainerFactory.make(inMemory: uiTesting)
         } catch {
             fatalError("No se pudo abrir la base de datos: \(error)")
         }
-        let pinStore = KeychainPINStore()
+        let pinStore: PINStore = uiTesting ? InMemoryPINStore() : KeychainPINStore()
         try? LaunchPreparation.run(context: container.mainContext, pinStore: pinStore)
+        if uiTesting { Self.useUITestWords(container.mainContext) }
         self.container = container
         _appMode = State(initialValue: AppModeModel(pinStore: pinStore))
+    }
+
+    /// UI tests launch with `-uitest`: a throwaway in-memory database and PIN, never the real ones.
+    private static var isUITesting: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-uitest")
+        #else
+        false
+        #endif
+    }
+
+    /// Two words with no shared letters, so UI tests can tell which word is on screen.
+    private static func useUITestWords(_ context: ModelContext) {
+        for word in (try? context.fetch(FetchDescriptor<Word>())) ?? [] { context.delete(word) }
+        context.insert(Word(text: "SOL", emoji: "☀️"))
+        context.insert(Word(text: "PAN", emoji: "🍞"))
+        try? context.save()
     }
 
     var body: some Scene {
