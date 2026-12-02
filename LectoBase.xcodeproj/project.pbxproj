@@ -1,0 +1,815 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03996CF9F0C0628CC2B2FDE5 /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = C523A4CC9A217AC66D260D70 /* Skill.swift */; };
+		1A8686915194F3976E076BA0 /* LetterGameRound.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30FB150AFEEA62E01F1730A /* LetterGameRound.swift */; };
+		1CD58528C27A627B16CDFA54 /* ProgressSeries.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D762031CF0DBF45207351C /* ProgressSeries.swift */; };
+		1D609122848D6A0262EAD78C /* WordListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6E87B6E2200DF3D9D2EED6 /* WordListView.swift */; };
+		222898F0E4B281DBD8A21CA8 /* BackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62D96104CB9858EB89BF1E7E /* BackupTests.swift */; };
+		2A2398C4E468F796C4D4C00A /* LetterGameRoundTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62C4E352D527536E8DDD24D6 /* LetterGameRoundTests.swift */; };
+		302E75169FE592FBEA587C63 /* PatientRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD236E6903013266E0F132D /* PatientRules.swift */; };
+		32F98111A451F01FCBE330F7 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBFEB513A6C25047A7AAC26 /* AppSettings.swift */; };
+		3533780DF8BDD02771CC7508 /* LetterPuzzle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C51E32AB7D36421CE7FD96D0 /* LetterPuzzle.swift */; };
+		3A29A8CFAE740AB2B739B05C /* WordFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A8A360CCD6E0B9E243A117 /* WordFormView.swift */; };
+		3BD4303174BE8D04618B9FF2 /* PINStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2924E5E9F7C9256E554E54F /* PINStoreTests.swift */; };
+		3E7DBEC433D9E8FBB33C1EAC /* BackupSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63AC9497DCCB0881441991FE /* BackupSection.swift */; };
+		404991CF872CD2C1181B1BB7 /* WordRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00317481DC686B462109CEB6 /* WordRules.swift */; };
+		40B0FDEC0F2F578A087D6FC7 /* WordPickerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8203D23A298F7861AC809B2 /* WordPickerTests.swift */; };
+		42307842F64181968A86FB2C /* StarterWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A560B61EB11BDE7A1A2372 /* StarterWords.swift */; };
+		426C76CA24EA9C871A3CF0D2 /* PatientProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5864D38A2F9215E8453A75 /* PatientProgressView.swift */; };
+		4998886DCA16C17EA8A54F04 /* PINPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F06DA9B0019ADCBB42952AC /* PINPad.swift */; };
+		4EA23282B4D5729B8CA2E190 /* DropTargeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = C09AC4B058DFC2ECAB507A0A /* DropTargeting.swift */; };
+		4EEC67CF4095FFB531ED96C5 /* SessionRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FCAFA79357581B8AE39C3E5 /* SessionRecorderTests.swift */; };
+		509DF336D0EA401A56C0FF4A /* LectoBaseFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EB56391E6EBDE15CF927C0 /* LectoBaseFlowUITests.swift */; };
+		509E4BBC88144A9807FE94AF /* LetterTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8123A9D5CDDFB4F3EED6A859 /* LetterTileView.swift */; };
+		51EEF90E33554E43B616505D /* Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF332C4D0C02FDF4B0DBE6B /* Backup.swift */; };
+		6E8D52050102D773F9E75843 /* ChangePINView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3AD40C67E8A8E664A0ED8F7 /* ChangePINView.swift */; };
+		71CD42C63F9535FB32669383 /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63C81AF88CD585AC96C4C824 /* ModelTests.swift */; };
+		7495063D1DE89ADBB92DBA46 /* LetterGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BB421B3E20DA648C34A0DAD /* LetterGameView.swift */; };
+		7A5230B3DC878498D47C91B0 /* LetterPuzzleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8224563B71BA4630878332 /* LetterPuzzleTests.swift */; };
+		7C04481CA4AE529428D617C1 /* CreatePINView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7361CABAE6965B08E3BC1B39 /* CreatePINView.swift */; };
+		8187FF6B009BB50DA4F28F64 /* PINEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92B3B3C42273D9563CD54EC /* PINEntryView.swift */; };
+		83AA6FF4F694A7F02086EA27 /* LectoBaseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A759BC8D4BA3C3A463CB9C /* LectoBaseApp.swift */; };
+		84422728B366395A9E08D251 /* Word.swift in Sources */ = {isa = PBXBuildFile; fileRef = C26318AF1A82E8AC36B634FA /* Word.swift */; };
+		8ABDAFDF46818B644A3050B8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC2649B1C5A6975F7D9D752 /* SettingsView.swift */; };
+		8BEE58CA50CCC35143EAB99B /* WordPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A8A8933F857DCD23F512FFB /* WordPicker.swift */; };
+		9B0415288199E1F25C049628 /* AppModeModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32254F33840A9DA91B2E3F8E /* AppModeModelTests.swift */; };
+		9D159061B1937F71C0F174F3 /* ProgressSeriesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E70A4851B06C253496DCE8 /* ProgressSeriesTests.swift */; };
+		9E682601B9657247AFC902E8 /* ModelContainerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9021623BDE35E010814708D8 /* ModelContainerFactory.swift */; };
+		9F1ECCE7CD06558738CF7723 /* DropTargetingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F17F7AFE5064B1EED09425 /* DropTargetingTests.swift */; };
+		A2E7E56DC310205FF850F586 /* Patient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 092C3DEC0A203CA8F0955327 /* Patient.swift */; };
+		AA87EF14016362928462696C /* PatientRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634F248FAA426AC7C9472153 /* PatientRulesTests.swift */; };
+		AC551FE7429279777F2525AF /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2713934E00DCB43B9158F003 /* RootView.swift */; };
+		AF36C76C2DF3286B0873FC77 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5282A425D432B947975D371F /* TestSupport.swift */; };
+		B1464E044049E4C9A7D333E5 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7854A0F2A29814F07CF8FFEA /* HomeView.swift */; };
+		B22F699BA367535E6B30FC06 /* LetterGameSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9367746DFD4C393D1AD643 /* LetterGameSummaryView.swift */; };
+		B8E974C469864B1A6FF2FC0F /* SessionRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D288738CBAB0B19F5F07C64A /* SessionRecorder.swift */; };
+		B9038B18E6E7D8E4A4090D10 /* WordRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 555A194903ECB2A310F893D5 /* WordRulesTests.swift */; };
+		C35692D991B2F2DD04603DF0 /* SeederTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFE871AB458DA9E2913710B /* SeederTests.swift */; };
+		CC7F952E3851CBCDDEC6F240 /* PINStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93FF0EEE307906ACE125574B /* PINStore.swift */; };
+		D021D12356F8CD0068DB3C12 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 272B787E15CF9CE6163D1C9A /* Assets.xcassets */; };
+		DCCD3E7B8AEDEC6A2E78BBA3 /* PatientFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3C349460D1053E475D99B6A /* PatientFormView.swift */; };
+		DCD38849EE374B0CDEAD63E2 /* ExerciseSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72676DF8C0C27A09FFF56E8C /* ExerciseSession.swift */; };
+		EE57125166F6CF6CE13D7EF4 /* Seeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD634AF4BD909EDB81E6C6C /* Seeder.swift */; };
+		EF9105379A6B717874128C48 /* AppModeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9393DD7A0511186903152DA1 /* AppModeModel.swift */; };
+		F39C9E4A5612CC8816C0AD5D /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 997A111786645B8BA19A2E4F /* SmokeTests.swift */; };
+		FEA62B9B673DB6990318554C /* SkillCardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAE40D5974A91327DD90131 /* SkillCardsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6FE12D7E977543246C324AFC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5E38F8A9B48E51F764D8A654 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A649DE8CAAC02F5E4316FC6;
+			remoteInfo = LectoBase;
+		};
+		935BBDF130A93E8182372F1A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5E38F8A9B48E51F764D8A654 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A649DE8CAAC02F5E4316FC6;
+			remoteInfo = LectoBase;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		00317481DC686B462109CEB6 /* WordRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordRules.swift; sourceTree = "<group>"; };
+		07A759BC8D4BA3C3A463CB9C /* LectoBaseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LectoBaseApp.swift; sourceTree = "<group>"; };
+		092C3DEC0A203CA8F0955327 /* Patient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Patient.swift; sourceTree = "<group>"; };
+		16F17F7AFE5064B1EED09425 /* DropTargetingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropTargetingTests.swift; sourceTree = "<group>"; };
+		1A8A8933F857DCD23F512FFB /* WordPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordPicker.swift; sourceTree = "<group>"; };
+		1F8224563B71BA4630878332 /* LetterPuzzleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterPuzzleTests.swift; sourceTree = "<group>"; };
+		2713934E00DCB43B9158F003 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		272B787E15CF9CE6163D1C9A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		28A8A360CCD6E0B9E243A117 /* WordFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordFormView.swift; sourceTree = "<group>"; };
+		2BB421B3E20DA648C34A0DAD /* LetterGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterGameView.swift; sourceTree = "<group>"; };
+		317151D0D64418ED9DD692A6 /* LectoBase.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LectoBase.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		32254F33840A9DA91B2E3F8E /* AppModeModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModeModelTests.swift; sourceTree = "<group>"; };
+		3AFE871AB458DA9E2913710B /* SeederTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeederTests.swift; sourceTree = "<group>"; };
+		3BD634AF4BD909EDB81E6C6C /* Seeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Seeder.swift; sourceTree = "<group>"; };
+		5282A425D432B947975D371F /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		555A194903ECB2A310F893D5 /* WordRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordRulesTests.swift; sourceTree = "<group>"; };
+		62C4E352D527536E8DDD24D6 /* LetterGameRoundTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterGameRoundTests.swift; sourceTree = "<group>"; };
+		62D96104CB9858EB89BF1E7E /* BackupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupTests.swift; sourceTree = "<group>"; };
+		634F248FAA426AC7C9472153 /* PatientRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientRulesTests.swift; sourceTree = "<group>"; };
+		63AC9497DCCB0881441991FE /* BackupSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupSection.swift; sourceTree = "<group>"; };
+		63C81AF88CD585AC96C4C824 /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
+		6EC2649B1C5A6975F7D9D752 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		6F06DA9B0019ADCBB42952AC /* PINPad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINPad.swift; sourceTree = "<group>"; };
+		72676DF8C0C27A09FFF56E8C /* ExerciseSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseSession.swift; sourceTree = "<group>"; };
+		7361CABAE6965B08E3BC1B39 /* CreatePINView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatePINView.swift; sourceTree = "<group>"; };
+		75987763E3EB5C58C3EBB4CD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7854A0F2A29814F07CF8FFEA /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		7D9367746DFD4C393D1AD643 /* LetterGameSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterGameSummaryView.swift; sourceTree = "<group>"; };
+		8123A9D5CDDFB4F3EED6A859 /* LetterTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterTileView.swift; sourceTree = "<group>"; };
+		854421E2198648A39305FB27 /* LectoBaseTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LectoBaseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8BAE40D5974A91327DD90131 /* SkillCardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillCardsView.swift; sourceTree = "<group>"; };
+		8FCAFA79357581B8AE39C3E5 /* SessionRecorderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRecorderTests.swift; sourceTree = "<group>"; };
+		9021623BDE35E010814708D8 /* ModelContainerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelContainerFactory.swift; sourceTree = "<group>"; };
+		9393DD7A0511186903152DA1 /* AppModeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModeModel.swift; sourceTree = "<group>"; };
+		93FF0EEE307906ACE125574B /* PINStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINStore.swift; sourceTree = "<group>"; };
+		997A111786645B8BA19A2E4F /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
+		A2924E5E9F7C9256E554E54F /* PINStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINStoreTests.swift; sourceTree = "<group>"; };
+		A78677DC2B4DD3AB0A681383 /* LectoBaseUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LectoBaseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B8203D23A298F7861AC809B2 /* WordPickerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordPickerTests.swift; sourceTree = "<group>"; };
+		BFF332C4D0C02FDF4B0DBE6B /* Backup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backup.swift; sourceTree = "<group>"; };
+		C09AC4B058DFC2ECAB507A0A /* DropTargeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropTargeting.swift; sourceTree = "<group>"; };
+		C26318AF1A82E8AC36B634FA /* Word.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Word.swift; sourceTree = "<group>"; };
+		C4A560B61EB11BDE7A1A2372 /* StarterWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterWords.swift; sourceTree = "<group>"; };
+		C51E32AB7D36421CE7FD96D0 /* LetterPuzzle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterPuzzle.swift; sourceTree = "<group>"; };
+		C523A4CC9A217AC66D260D70 /* Skill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skill.swift; sourceTree = "<group>"; };
+		CB6E87B6E2200DF3D9D2EED6 /* WordListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordListView.swift; sourceTree = "<group>"; };
+		D288738CBAB0B19F5F07C64A /* SessionRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRecorder.swift; sourceTree = "<group>"; };
+		D5D762031CF0DBF45207351C /* ProgressSeries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressSeries.swift; sourceTree = "<group>"; };
+		D92B3B3C42273D9563CD54EC /* PINEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINEntryView.swift; sourceTree = "<group>"; };
+		DDD236E6903013266E0F132D /* PatientRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientRules.swift; sourceTree = "<group>"; };
+		E30FB150AFEEA62E01F1730A /* LetterGameRound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterGameRound.swift; sourceTree = "<group>"; };
+		E3AD40C67E8A8E664A0ED8F7 /* ChangePINView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePINView.swift; sourceTree = "<group>"; };
+		E3C349460D1053E475D99B6A /* PatientFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientFormView.swift; sourceTree = "<group>"; };
+		E5E70A4851B06C253496DCE8 /* ProgressSeriesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressSeriesTests.swift; sourceTree = "<group>"; };
+		EEBFEB513A6C25047A7AAC26 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		F1EB56391E6EBDE15CF927C0 /* LectoBaseFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LectoBaseFlowUITests.swift; sourceTree = "<group>"; };
+		FC5864D38A2F9215E8453A75 /* PatientProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientProgressView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		08DCFE7248ED1CBFCFDA8CE9 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				6F06DA9B0019ADCBB42952AC /* PINPad.swift */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		1128DD967857FA08141E3A44 /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				9393DD7A0511186903152DA1 /* AppModeModel.swift */,
+				BFF332C4D0C02FDF4B0DBE6B /* Backup.swift */,
+				C09AC4B058DFC2ECAB507A0A /* DropTargeting.swift */,
+				E30FB150AFEEA62E01F1730A /* LetterGameRound.swift */,
+				C51E32AB7D36421CE7FD96D0 /* LetterPuzzle.swift */,
+				DDD236E6903013266E0F132D /* PatientRules.swift */,
+				93FF0EEE307906ACE125574B /* PINStore.swift */,
+				D5D762031CF0DBF45207351C /* ProgressSeries.swift */,
+				D288738CBAB0B19F5F07C64A /* SessionRecorder.swift */,
+				1A8A8933F857DCD23F512FFB /* WordPicker.swift */,
+				00317481DC686B462109CEB6 /* WordRules.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
+		20F219E38D7F1CC88D4284C6 /* LectoBaseTests */ = {
+			isa = PBXGroup;
+			children = (
+				32254F33840A9DA91B2E3F8E /* AppModeModelTests.swift */,
+				62D96104CB9858EB89BF1E7E /* BackupTests.swift */,
+				16F17F7AFE5064B1EED09425 /* DropTargetingTests.swift */,
+				62C4E352D527536E8DDD24D6 /* LetterGameRoundTests.swift */,
+				1F8224563B71BA4630878332 /* LetterPuzzleTests.swift */,
+				63C81AF88CD585AC96C4C824 /* ModelTests.swift */,
+				634F248FAA426AC7C9472153 /* PatientRulesTests.swift */,
+				A2924E5E9F7C9256E554E54F /* PINStoreTests.swift */,
+				E5E70A4851B06C253496DCE8 /* ProgressSeriesTests.swift */,
+				3AFE871AB458DA9E2913710B /* SeederTests.swift */,
+				8FCAFA79357581B8AE39C3E5 /* SessionRecorderTests.swift */,
+				997A111786645B8BA19A2E4F /* SmokeTests.swift */,
+				5282A425D432B947975D371F /* TestSupport.swift */,
+				B8203D23A298F7861AC809B2 /* WordPickerTests.swift */,
+				555A194903ECB2A310F893D5 /* WordRulesTests.swift */,
+			);
+			path = LectoBaseTests;
+			sourceTree = "<group>";
+		};
+		28C64192CFB7855DB5C7397E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				07A759BC8D4BA3C3A463CB9C /* LectoBaseApp.swift */,
+				2713934E00DCB43B9158F003 /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		2B9A9C487B380CA8C8879A6B /* Patients */ = {
+			isa = PBXGroup;
+			children = (
+				E3C349460D1053E475D99B6A /* PatientFormView.swift */,
+			);
+			path = Patients;
+			sourceTree = "<group>";
+		};
+		2CA75C27D421319886819609 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				272B787E15CF9CE6163D1C9A /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2DF6EF460E7A19FCD3DDC2D2 = {
+			isa = PBXGroup;
+			children = (
+				5F60B6433012086736416C1B /* LectoBase */,
+				20F219E38D7F1CC88D4284C6 /* LectoBaseTests */,
+				561BCE2ABF853629CB9EF7FC /* LectoBaseUITests */,
+				3BBFB0EF68B87FC590963C06 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2F69E31E0AB8B10FD4DD5483 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				3BD634AF4BD909EDB81E6C6C /* Seeder.swift */,
+				C4A560B61EB11BDE7A1A2372 /* StarterWords.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		37F1580260E971F420B45E6B /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				7361CABAE6965B08E3BC1B39 /* CreatePINView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		3BBFB0EF68B87FC590963C06 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				317151D0D64418ED9DD692A6 /* LectoBase.app */,
+				854421E2198648A39305FB27 /* LectoBaseTests.xctest */,
+				A78677DC2B4DD3AB0A681383 /* LectoBaseUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		41C14B198B8109E5DAFE4880 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				7429AF18E9D337863E4CBB0E /* Admin */,
+				08DCFE7248ED1CBFCFDA8CE9 /* Common */,
+				427166D7106A3475482CF433 /* Home */,
+				BBB5909019E97F32DF7FC14B /* LetterGame */,
+				37F1580260E971F420B45E6B /* Onboarding */,
+				2B9A9C487B380CA8C8879A6B /* Patients */,
+				FAED82B15036E05A016F3C48 /* Progress */,
+				76FC0AF4060B79E9F39953FF /* Skills */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		427166D7106A3475482CF433 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				7854A0F2A29814F07CF8FFEA /* HomeView.swift */,
+				D92B3B3C42273D9563CD54EC /* PINEntryView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		561BCE2ABF853629CB9EF7FC /* LectoBaseUITests */ = {
+			isa = PBXGroup;
+			children = (
+				F1EB56391E6EBDE15CF927C0 /* LectoBaseFlowUITests.swift */,
+			);
+			path = LectoBaseUITests;
+			sourceTree = "<group>";
+		};
+		5EB94CBE4E841C9487145401 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				EEBFEB513A6C25047A7AAC26 /* AppSettings.swift */,
+				72676DF8C0C27A09FFF56E8C /* ExerciseSession.swift */,
+				9021623BDE35E010814708D8 /* ModelContainerFactory.swift */,
+				092C3DEC0A203CA8F0955327 /* Patient.swift */,
+				C523A4CC9A217AC66D260D70 /* Skill.swift */,
+				C26318AF1A82E8AC36B634FA /* Word.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		5F60B6433012086736416C1B /* LectoBase */ = {
+			isa = PBXGroup;
+			children = (
+				75987763E3EB5C58C3EBB4CD /* Info.plist */,
+				28C64192CFB7855DB5C7397E /* App */,
+				2F69E31E0AB8B10FD4DD5483 /* Data */,
+				41C14B198B8109E5DAFE4880 /* Features */,
+				1128DD967857FA08141E3A44 /* Logic */,
+				5EB94CBE4E841C9487145401 /* Model */,
+				2CA75C27D421319886819609 /* Resources */,
+			);
+			path = LectoBase;
+			sourceTree = "<group>";
+		};
+		7429AF18E9D337863E4CBB0E /* Admin */ = {
+			isa = PBXGroup;
+			children = (
+				63AC9497DCCB0881441991FE /* BackupSection.swift */,
+				E3AD40C67E8A8E664A0ED8F7 /* ChangePINView.swift */,
+				6EC2649B1C5A6975F7D9D752 /* SettingsView.swift */,
+				28A8A360CCD6E0B9E243A117 /* WordFormView.swift */,
+				CB6E87B6E2200DF3D9D2EED6 /* WordListView.swift */,
+			);
+			path = Admin;
+			sourceTree = "<group>";
+		};
+		76FC0AF4060B79E9F39953FF /* Skills */ = {
+			isa = PBXGroup;
+			children = (
+				8BAE40D5974A91327DD90131 /* SkillCardsView.swift */,
+			);
+			path = Skills;
+			sourceTree = "<group>";
+		};
+		BBB5909019E97F32DF7FC14B /* LetterGame */ = {
+			isa = PBXGroup;
+			children = (
+				7D9367746DFD4C393D1AD643 /* LetterGameSummaryView.swift */,
+				2BB421B3E20DA648C34A0DAD /* LetterGameView.swift */,
+				8123A9D5CDDFB4F3EED6A859 /* LetterTileView.swift */,
+			);
+			path = LetterGame;
+			sourceTree = "<group>";
+		};
+		FAED82B15036E05A016F3C48 /* Progress */ = {
+			isa = PBXGroup;
+			children = (
+				FC5864D38A2F9215E8453A75 /* PatientProgressView.swift */,
+			);
+			path = Progress;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1A649DE8CAAC02F5E4316FC6 /* LectoBase */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 17BB4F20C04D4646F99EABA4 /* Build configuration list for PBXNativeTarget "LectoBase" */;
+			buildPhases = (
+				6ABFD447176CAB7639EFBC43 /* Sources */,
+				BCF4D96812D4C9C21854A7C5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LectoBase;
+			packageProductDependencies = (
+			);
+			productName = LectoBase;
+			productReference = 317151D0D64418ED9DD692A6 /* LectoBase.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E9B8C11667F9E5D1916C29D3 /* LectoBaseUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AEE9E9B4F42CBBA15F47E30B /* Build configuration list for PBXNativeTarget "LectoBaseUITests" */;
+			buildPhases = (
+				8F5F12093C763A8D421450F5 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				21F0B9A9B5915C179777F2A6 /* PBXTargetDependency */,
+			);
+			name = LectoBaseUITests;
+			packageProductDependencies = (
+			);
+			productName = LectoBaseUITests;
+			productReference = A78677DC2B4DD3AB0A681383 /* LectoBaseUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FD3EDBAE961C89F7367D0883 /* LectoBaseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 93BC734AB5A253F45FAB3771 /* Build configuration list for PBXNativeTarget "LectoBaseTests" */;
+			buildPhases = (
+				E979A1740734BD5763F50B03 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B4711A47B9D0BA1CDDFCCF63 /* PBXTargetDependency */,
+			);
+			name = LectoBaseTests;
+			packageProductDependencies = (
+			);
+			productName = LectoBaseTests;
+			productReference = 854421E2198648A39305FB27 /* LectoBaseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5E38F8A9B48E51F764D8A654 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1A649DE8CAAC02F5E4316FC6 = {
+						ProvisioningStyle = Automatic;
+					};
+					E9B8C11667F9E5D1916C29D3 = {
+						TestTargetID = 1A649DE8CAAC02F5E4316FC6;
+					};
+				};
+			};
+			buildConfigurationList = 507B50818A64FF23167E9087 /* Build configuration list for PBXProject "LectoBase" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2DF6EF460E7A19FCD3DDC2D2;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3BBFB0EF68B87FC590963C06 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1A649DE8CAAC02F5E4316FC6 /* LectoBase */,
+				FD3EDBAE961C89F7367D0883 /* LectoBaseTests */,
+				E9B8C11667F9E5D1916C29D3 /* LectoBaseUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BCF4D96812D4C9C21854A7C5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D021D12356F8CD0068DB3C12 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6ABFD447176CAB7639EFBC43 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF9105379A6B717874128C48 /* AppModeModel.swift in Sources */,
+				32F98111A451F01FCBE330F7 /* AppSettings.swift in Sources */,
+				51EEF90E33554E43B616505D /* Backup.swift in Sources */,
+				3E7DBEC433D9E8FBB33C1EAC /* BackupSection.swift in Sources */,
+				6E8D52050102D773F9E75843 /* ChangePINView.swift in Sources */,
+				7C04481CA4AE529428D617C1 /* CreatePINView.swift in Sources */,
+				4EA23282B4D5729B8CA2E190 /* DropTargeting.swift in Sources */,
+				DCD38849EE374B0CDEAD63E2 /* ExerciseSession.swift in Sources */,
+				B1464E044049E4C9A7D333E5 /* HomeView.swift in Sources */,
+				83AA6FF4F694A7F02086EA27 /* LectoBaseApp.swift in Sources */,
+				1A8686915194F3976E076BA0 /* LetterGameRound.swift in Sources */,
+				B22F699BA367535E6B30FC06 /* LetterGameSummaryView.swift in Sources */,
+				7495063D1DE89ADBB92DBA46 /* LetterGameView.swift in Sources */,
+				3533780DF8BDD02771CC7508 /* LetterPuzzle.swift in Sources */,
+				509E4BBC88144A9807FE94AF /* LetterTileView.swift in Sources */,
+				9E682601B9657247AFC902E8 /* ModelContainerFactory.swift in Sources */,
+				8187FF6B009BB50DA4F28F64 /* PINEntryView.swift in Sources */,
+				4998886DCA16C17EA8A54F04 /* PINPad.swift in Sources */,
+				CC7F952E3851CBCDDEC6F240 /* PINStore.swift in Sources */,
+				A2E7E56DC310205FF850F586 /* Patient.swift in Sources */,
+				DCCD3E7B8AEDEC6A2E78BBA3 /* PatientFormView.swift in Sources */,
+				426C76CA24EA9C871A3CF0D2 /* PatientProgressView.swift in Sources */,
+				302E75169FE592FBEA587C63 /* PatientRules.swift in Sources */,
+				1CD58528C27A627B16CDFA54 /* ProgressSeries.swift in Sources */,
+				AC551FE7429279777F2525AF /* RootView.swift in Sources */,
+				EE57125166F6CF6CE13D7EF4 /* Seeder.swift in Sources */,
+				B8E974C469864B1A6FF2FC0F /* SessionRecorder.swift in Sources */,
+				8ABDAFDF46818B644A3050B8 /* SettingsView.swift in Sources */,
+				03996CF9F0C0628CC2B2FDE5 /* Skill.swift in Sources */,
+				FEA62B9B673DB6990318554C /* SkillCardsView.swift in Sources */,
+				42307842F64181968A86FB2C /* StarterWords.swift in Sources */,
+				84422728B366395A9E08D251 /* Word.swift in Sources */,
+				3A29A8CFAE740AB2B739B05C /* WordFormView.swift in Sources */,
+				1D609122848D6A0262EAD78C /* WordListView.swift in Sources */,
+				8BEE58CA50CCC35143EAB99B /* WordPicker.swift in Sources */,
+				404991CF872CD2C1181B1BB7 /* WordRules.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F5F12093C763A8D421450F5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				509DF336D0EA401A56C0FF4A /* LectoBaseFlowUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E979A1740734BD5763F50B03 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B0415288199E1F25C049628 /* AppModeModelTests.swift in Sources */,
+				222898F0E4B281DBD8A21CA8 /* BackupTests.swift in Sources */,
+				9F1ECCE7CD06558738CF7723 /* DropTargetingTests.swift in Sources */,
+				2A2398C4E468F796C4D4C00A /* LetterGameRoundTests.swift in Sources */,
+				7A5230B3DC878498D47C91B0 /* LetterPuzzleTests.swift in Sources */,
+				71CD42C63F9535FB32669383 /* ModelTests.swift in Sources */,
+				3BD4303174BE8D04618B9FF2 /* PINStoreTests.swift in Sources */,
+				AA87EF14016362928462696C /* PatientRulesTests.swift in Sources */,
+				9D159061B1937F71C0F174F3 /* ProgressSeriesTests.swift in Sources */,
+				C35692D991B2F2DD04603DF0 /* SeederTests.swift in Sources */,
+				4EEC67CF4095FFB531ED96C5 /* SessionRecorderTests.swift in Sources */,
+				F39C9E4A5612CC8816C0AD5D /* SmokeTests.swift in Sources */,
+				AF36C76C2DF3286B0873FC77 /* TestSupport.swift in Sources */,
+				40B0FDEC0F2F578A087D6FC7 /* WordPickerTests.swift in Sources */,
+				B9038B18E6E7D8E4A4090D10 /* WordRulesTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		21F0B9A9B5915C179777F2A6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A649DE8CAAC02F5E4316FC6 /* LectoBase */;
+			targetProxy = 935BBDF130A93E8182372F1A /* PBXContainerItemProxy */;
+		};
+		B4711A47B9D0BA1CDDFCCF63 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A649DE8CAAC02F5E4316FC6 /* LectoBase */;
+			targetProxy = 6FE12D7E977543246C324AFC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		31CB670FDB5B7CC5DAED33DB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lectobase.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 2;
+				TEST_TARGET_NAME = LectoBase;
+			};
+			name = Debug;
+		};
+		56B666085BD3ECF41CE8232B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		5B5866E04D4434622B37F9EE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		62C77005CD78A52C81C47B3C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lectobase.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 2;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LectoBase.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LectoBase";
+			};
+			name = Release;
+		};
+		72259C0353C1DB89A87AE710 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lectobase.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 2;
+				TEST_TARGET_NAME = LectoBase;
+			};
+			name = Release;
+		};
+		74FE467BC49856E15BF69C6D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = LectoBase/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lectobase.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+		EC9E237B0DD4E5E263634A6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = LectoBase/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lectobase.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		F736EADABD2323F82721EAB6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lectobase.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 2;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LectoBase.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LectoBase";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		17BB4F20C04D4646F99EABA4 /* Build configuration list for PBXNativeTarget "LectoBase" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC9E237B0DD4E5E263634A6C /* Debug */,
+				74FE467BC49856E15BF69C6D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		507B50818A64FF23167E9087 /* Build configuration list for PBXProject "LectoBase" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B5866E04D4434622B37F9EE /* Debug */,
+				56B666085BD3ECF41CE8232B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		93BC734AB5A253F45FAB3771 /* Build configuration list for PBXNativeTarget "LectoBaseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F736EADABD2323F82721EAB6 /* Debug */,
+				62C77005CD78A52C81C47B3C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AEE9E9B4F42CBBA15F47E30B /* Build configuration list for PBXNativeTarget "LectoBaseUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				31CB670FDB5B7CC5DAED33DB /* Debug */,
+				72259C0353C1DB89A87AE710 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5E38F8A9B48E51F764D8A654 /* Project object */;
+}
