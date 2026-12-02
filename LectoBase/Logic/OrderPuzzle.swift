@@ -25,7 +25,7 @@ struct PuzzleItem: Hashable, Sendable {
     func join(_ pieces: [String]) -> String {
         switch kind {
         case .letters: pieces.joined()
-        case .sentence: pieces.joined(separator: " ")
+        case .sentence: SentenceRules.join(pieces)
         }
     }
 

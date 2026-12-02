@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		03996CF9F0C0628CC2B2FDE5 /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = C523A4CC9A217AC66D260D70 /* Skill.swift */; };
+		15D7CE36FC2C45327AD45280 /* SentenceRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8F27BFE48440741F01B197 /* SentenceRules.swift */; };
 		1CD58528C27A627B16CDFA54 /* ProgressSeries.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D762031CF0DBF45207351C /* ProgressSeries.swift */; };
 		1D609122848D6A0262EAD78C /* WordListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6E87B6E2200DF3D9D2EED6 /* WordListView.swift */; };
 		222898F0E4B281DBD8A21CA8 /* BackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62D96104CB9858EB89BF1E7E /* BackupTests.swift */; };
@@ -27,6 +28,7 @@
 		509DF336D0EA401A56C0FF4A /* LectoBaseFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EB56391E6EBDE15CF927C0 /* LectoBaseFlowUITests.swift */; };
 		509E4BBC88144A9807FE94AF /* LetterTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8123A9D5CDDFB4F3EED6A859 /* LetterTileView.swift */; };
 		51EEF90E33554E43B616505D /* Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF332C4D0C02FDF4B0DBE6B /* Backup.swift */; };
+		6E44C07516580FD5AA7C2C70 /* SentenceRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA9768BBE44BCBB2EE5AA738 /* SentenceRulesTests.swift */; };
 		6E8D52050102D773F9E75843 /* ChangePINView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3AD40C67E8A8E664A0ED8F7 /* ChangePINView.swift */; };
 		71CD42C63F9535FB32669383 /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63C81AF88CD585AC96C4C824 /* ModelTests.swift */; };
 		7495063D1DE89ADBB92DBA46 /* LetterGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BB421B3E20DA648C34A0DAD /* LetterGameView.swift */; };
@@ -97,6 +99,7 @@
 		492B597DB733D70AC321F081 /* OrderPuzzle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderPuzzle.swift; sourceTree = "<group>"; };
 		5282A425D432B947975D371F /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
 		555A194903ECB2A310F893D5 /* WordRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordRulesTests.swift; sourceTree = "<group>"; };
+		5A8F27BFE48440741F01B197 /* SentenceRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SentenceRules.swift; sourceTree = "<group>"; };
 		62D96104CB9858EB89BF1E7E /* BackupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupTests.swift; sourceTree = "<group>"; };
 		634F248FAA426AC7C9472153 /* PatientRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientRulesTests.swift; sourceTree = "<group>"; };
 		63AC9497DCCB0881441991FE /* BackupSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupSection.swift; sourceTree = "<group>"; };
@@ -118,6 +121,7 @@
 		997A111786645B8BA19A2E4F /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
 		A2924E5E9F7C9256E554E54F /* PINStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINStoreTests.swift; sourceTree = "<group>"; };
 		A78677DC2B4DD3AB0A681383 /* LectoBaseUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LectoBaseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA9768BBE44BCBB2EE5AA738 /* SentenceRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SentenceRulesTests.swift; sourceTree = "<group>"; };
 		B8203D23A298F7861AC809B2 /* WordPickerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordPickerTests.swift; sourceTree = "<group>"; };
 		BFF332C4D0C02FDF4B0DBE6B /* Backup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backup.swift; sourceTree = "<group>"; };
 		C09AC4B058DFC2ECAB507A0A /* DropTargeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropTargeting.swift; sourceTree = "<group>"; };
@@ -159,6 +163,7 @@
 				DDD236E6903013266E0F132D /* PatientRules.swift */,
 				93FF0EEE307906ACE125574B /* PINStore.swift */,
 				D5D762031CF0DBF45207351C /* ProgressSeries.swift */,
+				5A8F27BFE48440741F01B197 /* SentenceRules.swift */,
 				D288738CBAB0B19F5F07C64A /* SessionRecorder.swift */,
 				1A8A8933F857DCD23F512FFB /* WordPicker.swift */,
 				00317481DC686B462109CEB6 /* WordRules.swift */,
@@ -179,6 +184,7 @@
 				A2924E5E9F7C9256E554E54F /* PINStoreTests.swift */,
 				E5E70A4851B06C253496DCE8 /* ProgressSeriesTests.swift */,
 				3AFE871AB458DA9E2913710B /* SeederTests.swift */,
+				AA9768BBE44BCBB2EE5AA738 /* SentenceRulesTests.swift */,
 				8FCAFA79357581B8AE39C3E5 /* SessionRecorderTests.swift */,
 				997A111786645B8BA19A2E4F /* SmokeTests.swift */,
 				5282A425D432B947975D371F /* TestSupport.swift */,
@@ -484,6 +490,7 @@
 				1CD58528C27A627B16CDFA54 /* ProgressSeries.swift in Sources */,
 				AC551FE7429279777F2525AF /* RootView.swift in Sources */,
 				EE57125166F6CF6CE13D7EF4 /* Seeder.swift in Sources */,
+				15D7CE36FC2C45327AD45280 /* SentenceRules.swift in Sources */,
 				B8E974C469864B1A6FF2FC0F /* SessionRecorder.swift in Sources */,
 				8ABDAFDF46818B644A3050B8 /* SettingsView.swift in Sources */,
 				03996CF9F0C0628CC2B2FDE5 /* Skill.swift in Sources */,
@@ -519,6 +526,7 @@
 				AA87EF14016362928462696C /* PatientRulesTests.swift in Sources */,
 				9D159061B1937F71C0F174F3 /* ProgressSeriesTests.swift in Sources */,
 				C35692D991B2F2DD04603DF0 /* SeederTests.swift in Sources */,
+				6E44C07516580FD5AA7C2C70 /* SentenceRulesTests.swift in Sources */,
 				4EEC67CF4095FFB531ED96C5 /* SessionRecorderTests.swift in Sources */,
 				F39C9E4A5612CC8816C0AD5D /* SmokeTests.swift in Sources */,
 				AF36C76C2DF3286B0873FC77 /* TestSupport.swift in Sources */,
