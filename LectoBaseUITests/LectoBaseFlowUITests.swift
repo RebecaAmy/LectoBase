@@ -245,6 +245,35 @@ final class LectoBaseFlowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Nuevo paciente"].waitForExistence(timeout: 2))
     }
 
+    func testSentenceEditor() {
+        enterPIN("1234"); enterPIN("1234")
+        enterAdmin()
+        app.buttons["Ajustes"].tap()
+        XCTAssertTrue(app.staticTexts["Frases por sesión: 10"].waitForExistence(timeout: 3))
+        app.buttons["Lista de frases (1)"].tap()
+        XCTAssertTrue(app.staticTexts["el sol sale."].waitForExistence(timeout: 2))
+
+        app.buttons["Añadir frase"].tap()
+        app.textFields["Frase"].tap(); app.textFields["Frase"].typeText("El Gato  Duerme .")
+        app.textFields["Toca y elige de 1 a 4 emojis"].tap(); app.textFields["Toca y elige de 1 a 4 emojis"].typeText("🐱😴")
+        app.segmentedControls.buttons["2"].tap()
+        shot("21-nueva-frase")
+        app.buttons["Guardar"].tap()
+        XCTAssertTrue(app.staticTexts["el gato duerme."].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["Nivel 2 (1)"].exists || app.staticTexts["NIVEL 2 (1)"].exists)
+
+        app.buttons["Añadir frase"].tap()
+        app.textFields["Frase"].tap(); app.textFields["Frase"].typeText("el gato duerme.")
+        app.textFields["Toca y elige de 1 a 4 emojis"].tap(); app.textFields["Toca y elige de 1 a 4 emojis"].typeText("🐈")
+        app.buttons["Guardar"].tap()
+        XCTAssertTrue(app.staticTexts["Esa frase ya está en la lista."].waitForExistence(timeout: 2))
+        app.buttons["Cancelar"].tap()
+        shot("22-lista-frases")
+        sleep(1)
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Lista de frases (2)"].waitForExistence(timeout: 2) || app.buttons["Lista de frases (2)"].exists)
+    }
+
     func testNoWordsShowsMessage() {
         enterPIN("1234"); enterPIN("1234")
         enterAdmin()

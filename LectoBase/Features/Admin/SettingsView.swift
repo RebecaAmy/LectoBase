@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @Query private var settingsRows: [AppSettings]
     @Query private var words: [Word]
+    @Query private var sentences: [Sentence]
     @State private var showChangePIN = false
     @State private var backup = BackupFlow()
 
@@ -18,9 +19,15 @@ struct SettingsView: View {
                         in: 1...50) {
                     Text("Palabras por sesión: \(settings.wordsPerSession)")
                 }
+                Stepper(value: Binding(get: { settings.sentencesPerSession },
+                                       set: { settings.sentencesPerSession = $0; try? context.save() }),
+                        in: 1...50) {
+                    Text("Frases por sesión: \(settings.sentencesPerSession)")
+                }
             }
-            Section("Palabras") {
+            Section("Palabras y frases") {
                 NavigationLink("Lista de palabras (\(words.count))") { WordListView() }
+                NavigationLink("Lista de frases (\(sentences.count))") { SentenceListView() }
             }
             Section("Seguridad") {
                 Button("Cambiar PIN") { showChangePIN = true }
