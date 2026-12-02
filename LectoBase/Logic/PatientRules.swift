@@ -6,6 +6,8 @@ struct PatientDraft: Equatable {
     var firstName = ""
     var lastName = ""
     var ageText = ""
+    var sentenceLevel = 1
+    var sentencePunctuation = false
     private(set) var displayNameEdited = false
     private var editedDisplayName = ""
 
@@ -15,6 +17,8 @@ struct PatientDraft: Equatable {
         firstName = patient.firstName
         lastName = patient.lastName
         ageText = String(patient.age)
+        sentenceLevel = patient.sentenceLevel
+        sentencePunctuation = patient.sentencePunctuation
         if patient.displayName != patient.firstName {
             displayName = patient.displayName
         }
@@ -51,7 +55,7 @@ enum PatientRules {
 
     /// `otherDisplayNames`: display names of every other patient (exclude the one being edited).
     static func validate(_ draft: PatientDraft, otherDisplayNames: [String])
-        -> Result<(first: String, last: String, age: Int, display: String), PatientFormError> {
+        -> Result<(first: String, last: String, age: Int, display: String, level: Int, punctuation: Bool), PatientFormError> {
         let trim = { (s: String) in s.trimmingCharacters(in: .whitespacesAndNewlines) }
         let first = trim(draft.firstName), last = trim(draft.lastName), display = trim(draft.displayName)
         guard !first.isEmpty else { return .failure(.firstNameMissing) }
@@ -62,6 +66,7 @@ enum PatientRules {
         guard !display.isEmpty else { return .failure(.displayNameMissing) }
         let key = nameKey(display)
         guard !otherDisplayNames.map(nameKey).contains(key) else { return .failure(.displayNameTaken) }
-        return .success((first, last, age, display))
+        let level = min(max(draft.sentenceLevel, SentenceRules.levels.lowerBound), SentenceRules.levels.upperBound)
+        return .success((first, last, age, display, level, draft.sentencePunctuation))
     }
 }
