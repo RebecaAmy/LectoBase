@@ -41,7 +41,7 @@ private struct SkillProgressSection: View {
                     HStack {
                         Text(s.date, format: .dateTime.day().month(.abbreviated).year().hour().minute())
                         Spacer()
-                        Text("\(s.correct) de \(s.total) correctas · \(s.correctWithoutHint) sin pista")
+                        Text("\(s.correct) de \(s.total) correctas · \(s.correctWithoutHint) sin pista" + Self.detail(s))
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
                     }
@@ -50,8 +50,25 @@ private struct SkillProgressSection: View {
         }
     }
 
+    /// " · nivel N" and " · con puntuación" for sentence sessions.
+    private static func detail(_ s: ExerciseSession) -> String {
+        guard let level = s.level else { return "" }
+        return " · nivel \(level)" + (s.punctuation == true ? " · con puntuación" : "")
+    }
+
     private func chart(_ points: [ProgressPoint]) -> some View {
         Chart {
+            ForEach(ProgressSeries.levelMarks(for: skill, sessions: sessions), id: \.date) { mark in
+                RuleMark(x: .value("Fecha", mark.date))
+                    .foregroundStyle(Color.gray)
+                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
+                    .accessibilityLabel("Nivel \(mark.level)")
+                    .annotation(position: .top, alignment: .leading) {
+                        Text("Nivel \(mark.level)")
+                            .font(.caption.bold())
+                            .foregroundStyle(.secondary)
+                    }
+            }
             ForEach(points) { p in
                 LineMark(x: .value("Fecha", p.date), y: .value("%", p.percentCorrect))
                     .foregroundStyle(by: .value("Serie", Self.correctas))

@@ -321,6 +321,44 @@ final class LectoBaseFlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["el sol sale"].exists)
     }
 
+    func testEmptyLevelShowsMessage() {
+        openSkills(first: "Nora") {
+            let increment = self.app.steppers.firstMatch.buttons.element(boundBy: 1)
+            for _ in 0..<4 { increment.tap() }
+            XCTAssertTrue(self.app.staticTexts["Nivel de frases: 5"].exists)
+        }
+        app.buttons["skill-ordenarPalabras"].tap()
+        XCTAssertTrue(app.alerts["No hay frases del nivel 5. Añade frases en Admin."].waitForExistence(timeout: 3))
+        shot("26-nivel-vacio")
+        app.alerts.buttons["Aceptar"].tap()
+        XCTAssertFalse(app.staticTexts["Frase 1 de 1"].exists)
+    }
+
+    func testPunctuationOnAndProgress() {
+        openSkills(first: "Leo") {
+            let toggle = self.app.switches["Puntuación en las frases"]
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+            XCTAssertEqual(toggle.value as? String, "1")
+        }
+        app.buttons["skill-ordenarPalabras"].tap()
+        XCTAssertTrue(app.staticTexts["Frase 1 de 1"].waitForExistence(timeout: 3))
+        place(["el", "sol", "sale", "."])
+        shot("27-frase-puntuacion")
+        app.buttons["Continuar"].tap()
+        XCTAssertTrue(app.staticTexts["1 de 1 correctas"].waitForExistence(timeout: 3))
+        app.buttons["Volver"].tap()
+        XCTAssertTrue(app.staticTexts["Hola, Leo"].waitForExistence(timeout: 3))
+        sleep(1)
+        app.navigationBars.buttons.firstMatch.tap()
+        enterAdmin()
+        app.staticTexts["Leo Test"].tap()
+        let row = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'nivel 1 · con puntuación'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 3))
+        shot("28-progreso-frases")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Nivel 1'")).firstMatch.exists,
+                      "level mark in the chart")
+    }
+
     func testNoWordsShowsMessage() {
         enterPIN("1234"); enterPIN("1234")
         enterAdmin()
