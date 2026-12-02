@@ -8,10 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		03996CF9F0C0628CC2B2FDE5 /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = C523A4CC9A217AC66D260D70 /* Skill.swift */; };
+		07A9D5255F43792140B45BF2 /* MigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2011BDB16F578BBB60680F38 /* MigrationTests.swift */; };
 		15D7CE36FC2C45327AD45280 /* SentenceRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8F27BFE48440741F01B197 /* SentenceRules.swift */; };
 		1CD58528C27A627B16CDFA54 /* ProgressSeries.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D762031CF0DBF45207351C /* ProgressSeries.swift */; };
 		1D609122848D6A0262EAD78C /* WordListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6E87B6E2200DF3D9D2EED6 /* WordListView.swift */; };
 		222898F0E4B281DBD8A21CA8 /* BackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62D96104CB9858EB89BF1E7E /* BackupTests.swift */; };
+		2333890A70AF8F41DD0555BB /* Sentence.swift in Sources */ = {isa = PBXBuildFile; fileRef = C88839DA0F70CB3531336170 /* Sentence.swift */; };
 		2DBF443A49B2762F1650CE06 /* GameRoundTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A491439F1F80312C0CBC0A7 /* GameRoundTests.swift */; };
 		302E75169FE592FBEA587C63 /* PatientRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD236E6903013266E0F132D /* PatientRules.swift */; };
 		32F98111A451F01FCBE330F7 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBFEB513A6C25047A7AAC26 /* AppSettings.swift */; };
@@ -52,6 +54,7 @@
 		B22F699BA367535E6B30FC06 /* LetterGameSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9367746DFD4C393D1AD643 /* LetterGameSummaryView.swift */; };
 		B8E974C469864B1A6FF2FC0F /* SessionRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D288738CBAB0B19F5F07C64A /* SessionRecorder.swift */; };
 		B9038B18E6E7D8E4A4090D10 /* WordRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 555A194903ECB2A310F893D5 /* WordRulesTests.swift */; };
+		BBE1A25E73D785EDBF269F9C /* StarterSentences.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6A8DC655DB59E685C7F1E17 /* StarterSentences.swift */; };
 		C35692D991B2F2DD04603DF0 /* SeederTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFE871AB458DA9E2913710B /* SeederTests.swift */; };
 		CC7F952E3851CBCDDEC6F240 /* PINStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93FF0EEE307906ACE125574B /* PINStore.swift */; };
 		D021D12356F8CD0068DB3C12 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 272B787E15CF9CE6163D1C9A /* Assets.xcassets */; };
@@ -87,6 +90,7 @@
 		092C3DEC0A203CA8F0955327 /* Patient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Patient.swift; sourceTree = "<group>"; };
 		16F17F7AFE5064B1EED09425 /* DropTargetingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropTargetingTests.swift; sourceTree = "<group>"; };
 		1A8A8933F857DCD23F512FFB /* WordPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordPicker.swift; sourceTree = "<group>"; };
+		2011BDB16F578BBB60680F38 /* MigrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MigrationTests.swift; sourceTree = "<group>"; };
 		2713934E00DCB43B9158F003 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		272B787E15CF9CE6163D1C9A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		28A8A360CCD6E0B9E243A117 /* WordFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordFormView.swift; sourceTree = "<group>"; };
@@ -129,10 +133,12 @@
 		C28D88A42F2C061DF1AF8E8E /* GameRound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameRound.swift; sourceTree = "<group>"; };
 		C4A560B61EB11BDE7A1A2372 /* StarterWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterWords.swift; sourceTree = "<group>"; };
 		C523A4CC9A217AC66D260D70 /* Skill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skill.swift; sourceTree = "<group>"; };
+		C88839DA0F70CB3531336170 /* Sentence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sentence.swift; sourceTree = "<group>"; };
 		CB6E87B6E2200DF3D9D2EED6 /* WordListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordListView.swift; sourceTree = "<group>"; };
 		CE180D60443906981C9FB756 /* OrderPuzzleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderPuzzleTests.swift; sourceTree = "<group>"; };
 		D288738CBAB0B19F5F07C64A /* SessionRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRecorder.swift; sourceTree = "<group>"; };
 		D5D762031CF0DBF45207351C /* ProgressSeries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressSeries.swift; sourceTree = "<group>"; };
+		D6A8DC655DB59E685C7F1E17 /* StarterSentences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterSentences.swift; sourceTree = "<group>"; };
 		D92B3B3C42273D9563CD54EC /* PINEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINEntryView.swift; sourceTree = "<group>"; };
 		DDD236E6903013266E0F132D /* PatientRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientRules.swift; sourceTree = "<group>"; };
 		E3AD40C67E8A8E664A0ED8F7 /* ChangePINView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePINView.swift; sourceTree = "<group>"; };
@@ -178,6 +184,7 @@
 				62D96104CB9858EB89BF1E7E /* BackupTests.swift */,
 				16F17F7AFE5064B1EED09425 /* DropTargetingTests.swift */,
 				2A491439F1F80312C0CBC0A7 /* GameRoundTests.swift */,
+				2011BDB16F578BBB60680F38 /* MigrationTests.swift */,
 				63C81AF88CD585AC96C4C824 /* ModelTests.swift */,
 				CE180D60443906981C9FB756 /* OrderPuzzleTests.swift */,
 				634F248FAA426AC7C9472153 /* PatientRulesTests.swift */,
@@ -233,6 +240,7 @@
 			isa = PBXGroup;
 			children = (
 				3BD634AF4BD909EDB81E6C6C /* Seeder.swift */,
+				D6A8DC655DB59E685C7F1E17 /* StarterSentences.swift */,
 				C4A560B61EB11BDE7A1A2372 /* StarterWords.swift */,
 			);
 			path = Data;
@@ -295,6 +303,7 @@
 				72676DF8C0C27A09FFF56E8C /* ExerciseSession.swift */,
 				9021623BDE35E010814708D8 /* ModelContainerFactory.swift */,
 				092C3DEC0A203CA8F0955327 /* Patient.swift */,
+				C88839DA0F70CB3531336170 /* Sentence.swift */,
 				C523A4CC9A217AC66D260D70 /* Skill.swift */,
 				C26318AF1A82E8AC36B634FA /* Word.swift */,
 			);
@@ -490,11 +499,13 @@
 				1CD58528C27A627B16CDFA54 /* ProgressSeries.swift in Sources */,
 				AC551FE7429279777F2525AF /* RootView.swift in Sources */,
 				EE57125166F6CF6CE13D7EF4 /* Seeder.swift in Sources */,
+				2333890A70AF8F41DD0555BB /* Sentence.swift in Sources */,
 				15D7CE36FC2C45327AD45280 /* SentenceRules.swift in Sources */,
 				B8E974C469864B1A6FF2FC0F /* SessionRecorder.swift in Sources */,
 				8ABDAFDF46818B644A3050B8 /* SettingsView.swift in Sources */,
 				03996CF9F0C0628CC2B2FDE5 /* Skill.swift in Sources */,
 				FEA62B9B673DB6990318554C /* SkillCardsView.swift in Sources */,
+				BBE1A25E73D785EDBF269F9C /* StarterSentences.swift in Sources */,
 				42307842F64181968A86FB2C /* StarterWords.swift in Sources */,
 				84422728B366395A9E08D251 /* Word.swift in Sources */,
 				3A29A8CFAE740AB2B739B05C /* WordFormView.swift in Sources */,
@@ -520,6 +531,7 @@
 				222898F0E4B281DBD8A21CA8 /* BackupTests.swift in Sources */,
 				9F1ECCE7CD06558738CF7723 /* DropTargetingTests.swift in Sources */,
 				2DBF443A49B2762F1650CE06 /* GameRoundTests.swift in Sources */,
+				07A9D5255F43792140B45BF2 /* MigrationTests.swift in Sources */,
 				71CD42C63F9535FB32669383 /* ModelTests.swift in Sources */,
 				AD04A8AF8C3F7D4025B42612 /* OrderPuzzleTests.swift in Sources */,
 				3BD4303174BE8D04618B9FF2 /* PINStoreTests.swift in Sources */,

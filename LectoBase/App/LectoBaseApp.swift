@@ -31,11 +31,15 @@ struct LectoBaseApp: App {
         #endif
     }
 
-    /// Two words with no shared letters, so UI tests can tell which word is on screen.
+    /// Two words with no shared letters, so UI tests can tell which word is on screen,
+    /// and one sentence.
     private static func useUITestWords(_ context: ModelContext) {
         for word in (try? context.fetch(FetchDescriptor<Word>())) ?? [] { context.delete(word) }
         context.insert(Word(text: "SOL", emoji: "☀️"))
         context.insert(Word(text: "PAN", emoji: "🍞"))
+        // One short level-1 sentence, so the sentence game is predictable.
+        for sentence in (try? context.fetch(FetchDescriptor<Sentence>())) ?? [] { context.delete(sentence) }
+        context.insert(Sentence(text: "el sol sale.", emojis: "☀️⬆️", level: 1))
         try? context.save()
     }
 

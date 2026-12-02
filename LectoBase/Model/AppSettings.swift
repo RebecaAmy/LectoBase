@@ -4,9 +4,12 @@ import SwiftData
 @Model
 final class AppSettings {
     static let defaultWordsPerSession = 10
+    static let defaultSentencesPerSession = 10
 
     var wordsPerSession: Int = AppSettings.defaultWordsPerSession
     var didSeedWords: Bool = false
+    var sentencesPerSession: Int = AppSettings.defaultSentencesPerSession
+    var didSeedSentences: Bool = false
 
     init() {}
 
