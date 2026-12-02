@@ -180,7 +180,7 @@ struct LetterGameView: View {
         round.continueToNext()
         guard round.isFinished else { return }
         do {
-            try SessionRecorder.save(round: round, patient: patient, date: .now, in: context)
+            try SessionRecorder.save(round: round, skill: .ordenaLetras, patient: patient, date: .now, in: context)
         } catch {
             saveFailed = true
         }

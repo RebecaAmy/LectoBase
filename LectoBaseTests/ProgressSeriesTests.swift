@@ -25,4 +25,16 @@ final class ProgressSeriesTests: XCTestCase {
         let points = ProgressSeries.points(for: .ordenaLetras, sessions: [session(0, total: 0, correct: 0, noHint: 0)])
         XCTAssertEqual(points.first?.percentCorrect, 0)
     }
+
+    func testLevelMarks() {
+        func s(_ day: Double, _ level: Int?, _ skill: Skill = .ordenarPalabras) -> ExerciseSession {
+            ExerciseSession(date: Date(timeIntervalSince1970: 1_800_000_000 + day * 86_400), skill: skill,
+                            total: 1, correct: 1, correctWithoutHint: 1, results: [], level: level)
+        }
+        let sessions = [s(4, 1), s(0, 1), s(2, 2), s(1, 1), s(3, 2), s(2.5, nil), s(0.5, 4, .ordenaLetras)]
+        let date = { (day: Double) in Date(timeIntervalSince1970: 1_800_000_000 + day * 86_400) }
+        XCTAssertEqual(ProgressSeries.levelMarks(for: .ordenarPalabras, sessions: sessions),
+                       [LevelMark(date: date(0), level: 1), LevelMark(date: date(2), level: 2), LevelMark(date: date(4), level: 1)])
+        XCTAssertEqual(ProgressSeries.levelMarks(for: .ordenaLetras, sessions: [s(0, nil, .ordenaLetras)]), [])
+    }
 }
