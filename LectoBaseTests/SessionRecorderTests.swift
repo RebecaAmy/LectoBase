@@ -4,11 +4,11 @@ import SwiftData
 
 @MainActor
 final class SessionRecorderTests: XCTestCase {
-    func finishedRound() -> LetterGameRound {
+    func finishedRound() -> GameRound {
         var rng = SeededRNG(seed: 11)
-        var round = LetterGameRound(words: [WordEntry(text: "SOL", emoji: "☀️"),
-                                            WordEntry(text: "PAN", emoji: "🍞"),
-                                            WordEntry(text: "OSO", emoji: "🐻")], rng: &rng)
+        var round = GameRound(items: [WordEntry(text: "SOL", emoji: "☀️"),
+                                      WordEntry(text: "PAN", emoji: "🍞"),
+                                      WordEntry(text: "OSO", emoji: "🐻")].map(PuzzleItem.word), rng: &rng)
         round.fillCurrent("SOL"); round.continueToNext()
         round.useHint(); round.fillCurrent("PAN"); round.continueToNext()
         round.continueToNext()

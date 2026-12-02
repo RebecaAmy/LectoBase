@@ -15,11 +15,11 @@ struct LetterGameSummaryView: View {
                 .font(.title.weight(.semibold))
                 .foregroundStyle(.secondary)
             VStack(spacing: 8) {
-                if summary.hintedWords.isEmpty {
+                if summary.hinted.isEmpty {
                     Text("No se usó ninguna pista.")
                 } else {
                     Text("Palabras con pista:").bold()
-                    Text(summary.hintedWords.joined(separator: ", "))
+                    Text(summary.hinted.joined(separator: ", "))
                 }
             }
             .font(.title3)

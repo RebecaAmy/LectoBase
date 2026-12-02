@@ -2,11 +2,11 @@ import SwiftUI
 
 /// A letter tile. Looks the same wherever it is: no right/wrong signal.
 struct LetterTileView: View {
-    let letter: Character
+    let letter: String
     let size: CGFloat
 
     var body: some View {
-        Text(String(letter))
+        Text(letter)
             .font(.system(size: size * 0.58, weight: .bold, design: .rounded))
             .foregroundStyle(Color.primary)
             .frame(width: size, height: size)

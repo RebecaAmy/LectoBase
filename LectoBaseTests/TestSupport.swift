@@ -14,11 +14,11 @@ struct SeededRNG: RandomNumberGenerator {
     }
 }
 
-extension LetterPuzzle {
+extension OrderPuzzle {
     /// Places pool tiles so the slots spell `text` (must be a permutation of the word's letters).
     mutating func fill(_ text: String) {
         for (slot, letter) in text.enumerated() where letter != "_" {
-            guard let tile = poolTiles.first(where: { $0.letter == letter }) else { continue }
+            guard let tile = poolTiles.first(where: { $0.text == String(letter) }) else { continue }
             place(tileID: tile.id, inSlot: slot)
         }
     }

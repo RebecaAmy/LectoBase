@@ -1,0 +1,8 @@
+
+1 - abres la terminal (cmd+space y buscas terinal)
+2 - Copy paste este commando:
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+3 - cuando este instalado copia pega este:
+brew install git
+4 - cuando acabe 3 copia pega este comando:
+brew install --cask claude-code

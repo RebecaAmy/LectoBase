@@ -12,7 +12,7 @@ struct SkillCardsView: View {
 
     struct GameLaunch: Identifiable {
         let id = UUID()
-        let round: LetterGameRound
+        let round: GameRound
     }
 
     var body: some View {
@@ -46,7 +46,7 @@ struct SkillCardsView: View {
         let count = AppSettings.current(in: context).wordsPerSession
         var rng = SystemRandomNumberGenerator()
         let picked = WordPicker.pick(from: words.map { WordEntry(text: $0.text, emoji: $0.emoji) }, count: count, rng: &rng)
-        game = GameLaunch(round: LetterGameRound(words: picked, rng: &rng))
+        game = GameLaunch(round: GameRound(items: picked.map(PuzzleItem.word), rng: &rng))
     }
 }
 

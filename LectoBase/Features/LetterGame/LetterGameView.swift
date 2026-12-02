@@ -8,7 +8,7 @@ struct LetterGameView: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @State private var round: LetterGameRound
+    @State private var round: GameRound
     @State private var summary: SessionSummary?
     @State private var showHint = false
     @State private var confirmExit = false
@@ -19,7 +19,7 @@ struct LetterGameView: View {
 
     private let space = "letterGame"
 
-    init(patient: Patient, round: LetterGameRound) {
+    init(patient: Patient, round: GameRound) {
         self.patient = patient
         _round = State(initialValue: round)
     }
@@ -52,7 +52,7 @@ struct LetterGameView: View {
             Button("Salir", role: .destructive) { dismiss() }
             Button("Seguir jugando", role: .cancel) {}
         }
-        .sheet(isPresented: $showHint) { HintView(emoji: round.current.emoji) }
+        .sheet(isPresented: $showHint) { HintView(emoji: round.current.item.emoji) }
         .alert("No se pudo guardar el ejercicio.", isPresented: $saveFailed) {
             Button("Aceptar", role: .cancel) {}
         }
@@ -93,7 +93,7 @@ struct LetterGameView: View {
         return max(44, min(110, available / CGFloat(max(count, 1))))
     }
 
-    private func slotsRow(_ puzzle: LetterPuzzle, size: CGFloat) -> some View {
+    private func slotsRow(_ puzzle: OrderPuzzle, size: CGFloat) -> some View {
         HStack(spacing: 14) {
             ForEach(puzzle.slots.indices, id: \.self) { slot in
                 ZStack {
@@ -110,7 +110,7 @@ struct LetterGameView: View {
     }
 
     /// The pool keeps every tile's original spot, so letters don't jump around.
-    private func poolRow(_ puzzle: LetterPuzzle, size: CGFloat) -> some View {
+    private func poolRow(_ puzzle: OrderPuzzle, size: CGFloat) -> some View {
         let inPool = Set(puzzle.poolTiles.map(\.id))
         return HStack(spacing: 14) {
             ForEach(puzzle.tiles) { tile in
@@ -124,9 +124,9 @@ struct LetterGameView: View {
         }
     }
 
-    private func draggableTile(_ tile: LetterTile, size: CGFloat) -> some View {
+    private func draggableTile(_ tile: PuzzleTile, size: CGFloat) -> some View {
         let isDragged = drag?.tileID == tile.id
-        return LetterTileView(letter: tile.letter, size: size)
+        return LetterTileView(letter: tile.text, size: size)
             .scaleEffect(isDragged ? 1.1 : 1)
             .offset(isDragged ? drag!.translation : .zero)
             .zIndex(isDragged ? 1 : 0)
@@ -135,7 +135,7 @@ struct LetterGameView: View {
                 DragGesture(minimumDistance: 0, coordinateSpace: .named(space))
                     .onChanged { value in drag = (tile.id, value.translation) }
                     .onEnded { value in drop(tileID: tile.id, at: value.location, moved: value.translation) })
-            .accessibilityLabel(String(tile.letter))
+            .accessibilityLabel(tile.text)
             .accessibilityIdentifier("tile")
     }
 

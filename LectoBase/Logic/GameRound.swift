@@ -9,25 +9,27 @@ struct SessionSummary: Equatable, Sendable {
     let total: Int
     let correct: Int
     let correctWithoutHint: Int
-    let hintedWords: [String]
+    /// The words or sentences where the hint was used.
+    let hinted: [String]
 }
 
-/// A full *Ordena las letras* session: one puzzle per word, in order.
-struct LetterGameRound: Sendable {
-    private var puzzles: [LetterPuzzle]
+/// A full session of an ordering game: one puzzle per item, in order.
+struct GameRound: Sendable {
+    private var puzzles: [OrderPuzzle]
     private var hintUsed: Set<Int> = []
     private(set) var currentIndex = 0
     private(set) var results: [WordResult] = []
 
-    init<G: RandomNumberGenerator>(words: [WordEntry], rng: inout G) {
-        puzzles = words.map { LetterPuzzle(word: $0.text, emoji: $0.emoji, rng: &rng) }
+    init<G: RandomNumberGenerator>(items: [PuzzleItem], rng: inout G) {
+        precondition(!items.isEmpty, "A round needs at least one item")
+        puzzles = items.map { OrderPuzzle(item: $0, rng: &rng) }
     }
 
     var count: Int { puzzles.count }
     var isFinished: Bool { results.count == puzzles.count }
 
     /// The puzzle being played; stays on the last one once the round is finished.
-    var current: LetterPuzzle {
+    var current: OrderPuzzle {
         puzzles[min(currentIndex, puzzles.count - 1)]
     }
 
@@ -48,11 +50,11 @@ struct LetterGameRound: Sendable {
         puzzles[currentIndex].removeTile(fromSlot: slot)
     }
 
-    /// Records the current word as it is (finished or not) and moves on.
+    /// Records the current item as it is (finished or not) and moves on.
     mutating func continueToNext() {
         guard !isFinished else { return }
         let p = puzzles[currentIndex]
-        results.append(WordResult(word: p.word, emoji: p.emoji, placed: p.placedText,
+        results.append(WordResult(word: p.item.text, emoji: p.item.emoji, placed: p.placedText,
                                   isCorrect: p.isCorrect, usedHint: hintUsedForCurrent))
         if currentIndex < puzzles.count - 1 { currentIndex += 1 }
     }
@@ -61,6 +63,6 @@ struct LetterGameRound: Sendable {
         SessionSummary(total: results.count,
                        correct: results.filter(\.isCorrect).count,
                        correctWithoutHint: results.filter { $0.isCorrect && !$0.usedHint }.count,
-                       hintedWords: results.filter(\.usedHint).map(\.word))
+                       hinted: results.filter(\.usedHint).map(\.word))
     }
 }
