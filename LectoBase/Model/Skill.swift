@@ -18,7 +18,7 @@ enum Skill: String, CaseIterable, Codable, Identifiable, Sendable {
         }
     }
 
-    var isAvailable: Bool { self == .ordenaLetras }
+    var isAvailable: Bool { self == .ordenaLetras || self == .ordenarPalabras }
 
     var symbolName: String {
         switch self {

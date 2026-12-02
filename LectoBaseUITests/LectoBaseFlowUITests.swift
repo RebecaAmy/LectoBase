@@ -41,16 +41,38 @@ final class LectoBaseFlowUITests: XCTestCase {
 
     /// Drags pool tiles into the slots to spell `word` (or a prefix of it).
     func spell(_ word: String) {
-        for (i, letter) in word.enumerated() {
+        place(word.map(String.init))
+    }
+
+    /// Drags the pool tile labelled `pieces[i]` into slot i.
+    func place(_ pieces: [String]) {
+        for (i, piece) in pieces.enumerated() {
             let slot = app.descendants(matching: .any)["slot-\(i)"].firstMatch
-            let candidates = app.descendants(matching: .any).matching(identifier: "tile").matching(NSPredicate(format: "label == %@", String(letter)))
-            // the pool tile is the one below the slots row
+            let candidates = app.descendants(matching: .any).matching(identifier: "tile").matching(NSPredicate(format: "label == %@", piece))
+            // the pool tile is the one below the slots
             let tile = candidates.allElementsBoundByIndex.first { $0.frame.minY > slot.frame.maxY + 20 }
-            XCTAssertNotNil(tile, "no pool tile \(letter); tiles: \(candidates.count)")
+            XCTAssertNotNil(tile, "no pool tile \(piece); tiles: \(candidates.count)")
             guard let tile else { return }
             tile.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
                 .press(forDuration: 0.05, thenDragTo: slot.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
         }
+    }
+
+    /// From a fresh launch: PIN, one patient, back in Paciente mode on their skill cards.
+    func openSkills(first: String, configure: () -> Void = {}) {
+        enterPIN("1234"); enterPIN("1234")
+        enterAdmin()
+        app.buttons["Nuevo paciente"].tap()
+        let fields = app.textFields
+        fields["Nombre"].tap(); fields["Nombre"].typeText(first)
+        fields["Apellido"].tap(); fields["Apellido"].typeText("Test")
+        fields["Edad"].tap(); fields["Edad"].typeText("7")
+        configure()
+        app.buttons["Guardar"].tap()
+        XCTAssertTrue(app.staticTexts["\(first) Test"].waitForExistence(timeout: 3))
+        app.segmentedControls.buttons["Paciente"].tap()
+        app.staticTexts[first].tap()
+        XCTAssertTrue(app.staticTexts["Hola, \(first)"].waitForExistence(timeout: 3))
     }
 
     func currentWord() -> String {
@@ -103,7 +125,7 @@ final class LectoBaseFlowUITests: XCTestCase {
         // Skill cards.
         app.staticTexts["Lucía"].tap()
         XCTAssertTrue(app.staticTexts["Hola, Lucía"].waitForExistence(timeout: 2))
-        XCTAssertEqual(app.staticTexts.matching(identifier: "Próximamente").count, 3)
+        XCTAssertEqual(app.staticTexts.matching(identifier: "Próximamente").count, 2)
         shot("05-tarjetas")
         app.buttons["skill-ordenaLetras"].tap()
 
@@ -272,6 +294,31 @@ final class LectoBaseFlowUITests: XCTestCase {
         sleep(1)
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Lista de frases (2)"].waitForExistence(timeout: 2) || app.buttons["Lista de frases (2)"].exists)
+    }
+
+    func testSentenceGame() {
+        openSkills(first: "Pablo")
+        app.buttons["skill-ordenarPalabras"].tap()
+        XCTAssertTrue(app.staticTexts["Frase 1 de 1"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "tile").matching(NSPredicate(format: "label == '.'")).firstMatch.exists,
+                       "punctuation is off by default")
+        shot("23-frase")
+        place(["el", "sol", "sale"])
+        shot("24-frase-colocada")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(1)
+        shot("24b-frase-horizontal")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(1)
+        app.buttons["Pista"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["hint-emoji"].waitForExistence(timeout: 2))
+        shot("25-pista-frase")
+        app.buttons["Cerrar"].tap()
+        app.buttons["Continuar"].tap()
+        XCTAssertTrue(app.staticTexts["1 de 1 correctas"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["0 de 1 correctas sin pista"].exists)
+        XCTAssertTrue(app.staticTexts["Frases con pista:"].exists)
+        XCTAssertTrue(app.staticTexts["el sol sale"].exists)
     }
 
     func testNoWordsShowsMessage() {

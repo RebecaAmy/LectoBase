@@ -14,7 +14,7 @@ final class ModelTests: XCTestCase {
     func testSkillOrderAndAvailability() {
         XCTAssertEqual(Skill.allCases.map(\.title),
                        ["Ordena las letras", "Ordenar las palabras", "Conciencia fonológica", "Conciencia silábica"])
-        XCTAssertEqual(Skill.allCases.filter(\.isAvailable), [.ordenaLetras])  // Task 8 makes ordenarPalabras available
+        XCTAssertEqual(Skill.allCases.filter(\.isAvailable), [.ordenaLetras, .ordenarPalabras])
     }
 
     func testDeletingPatientDeletesSessions() throws {
