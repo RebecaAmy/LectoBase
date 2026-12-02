@@ -67,6 +67,7 @@
 		EF9105379A6B717874128C48 /* AppModeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9393DD7A0511186903152DA1 /* AppModeModel.swift */; };
 		F39C9E4A5612CC8816C0AD5D /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 997A111786645B8BA19A2E4F /* SmokeTests.swift */; };
 		F4329B071F7366825CBF8EA1 /* WrapLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD517C2EE88D4395F1D4E98 /* WrapLayout.swift */; };
+		F65003C98B9366C5E94AF2C6 /* WrapLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A0281471AD7055B8DD9B9EC /* WrapLayoutTests.swift */; };
 		F8A4A8654C8C423EBADDB0F9 /* GameRound.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28D88A42F2C061DF1AF8E8E /* GameRound.swift */; };
 		FEA62B9B673DB6990318554C /* SkillCardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAE40D5974A91327DD90131 /* SkillCardsView.swift */; };
 /* End PBXBuildFile section */
@@ -121,6 +122,7 @@
 		75987763E3EB5C58C3EBB4CD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7854A0F2A29814F07CF8FFEA /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		854421E2198648A39305FB27 /* LectoBaseTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LectoBaseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A0281471AD7055B8DD9B9EC /* WrapLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WrapLayoutTests.swift; sourceTree = "<group>"; };
 		8BAE40D5974A91327DD90131 /* SkillCardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillCardsView.swift; sourceTree = "<group>"; };
 		8FCAFA79357581B8AE39C3E5 /* SessionRecorderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRecorderTests.swift; sourceTree = "<group>"; };
 		9021623BDE35E010814708D8 /* ModelContainerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelContainerFactory.swift; sourceTree = "<group>"; };
@@ -217,6 +219,7 @@
 				5282A425D432B947975D371F /* TestSupport.swift */,
 				B8203D23A298F7861AC809B2 /* WordPickerTests.swift */,
 				555A194903ECB2A310F893D5 /* WordRulesTests.swift */,
+				8A0281471AD7055B8DD9B9EC /* WrapLayoutTests.swift */,
 			);
 			path = LectoBaseTests;
 			sourceTree = "<group>";
@@ -560,6 +563,7 @@
 				AF36C76C2DF3286B0873FC77 /* TestSupport.swift in Sources */,
 				40B0FDEC0F2F578A087D6FC7 /* WordPickerTests.swift in Sources */,
 				B9038B18E6E7D8E4A4090D10 /* WordRulesTests.swift in Sources */,
+				F65003C98B9366C5E94AF2C6 /* WrapLayoutTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

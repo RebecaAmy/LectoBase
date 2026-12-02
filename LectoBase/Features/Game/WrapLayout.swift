@@ -6,13 +6,19 @@ struct WrapLayout: Layout {
     var lineSpacing: CGFloat = 14
 
     private func lines(_ sizes: [CGSize], maxWidth: CGFloat) -> [[Int]] {
+        Self.rows(widths: sizes.map(\.width), maxWidth: maxWidth, spacing: spacing)
+    }
+
+    /// Indices of the subviews on each line.
+    static func rows(widths: [CGFloat], maxWidth: CGFloat, spacing: CGFloat) -> [[Int]] {
         var result: [[Int]] = [[]]
         var x: CGFloat = 0
-        for (i, size) in sizes.enumerated() {
-            let needed = result[result.count - 1].isEmpty ? size.width : x + spacing + size.width
-            if needed > maxWidth, !result[result.count - 1].isEmpty {
+        for (i, width) in widths.enumerated() {
+            let needed = result[result.count - 1].isEmpty ? width : x + spacing + width
+            // Half a point of slack: tiles sized to fill a row exactly must not wrap on rounding.
+            if needed > maxWidth + 0.5, !result[result.count - 1].isEmpty {
                 result.append([i])
-                x = size.width
+                x = width
             } else {
                 result[result.count - 1].append(i)
                 x = needed
