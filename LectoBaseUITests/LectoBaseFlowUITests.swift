@@ -41,16 +41,38 @@ final class LectoBaseFlowUITests: XCTestCase {
 
     /// Drags pool tiles into the slots to spell `word` (or a prefix of it).
     func spell(_ word: String) {
-        for (i, letter) in word.enumerated() {
+        place(word.map(String.init))
+    }
+
+    /// Drags the pool tile labelled `pieces[i]` into slot i.
+    func place(_ pieces: [String]) {
+        for (i, piece) in pieces.enumerated() {
             let slot = app.descendants(matching: .any)["slot-\(i)"].firstMatch
-            let candidates = app.descendants(matching: .any).matching(identifier: "tile").matching(NSPredicate(format: "label == %@", String(letter)))
-            // the pool tile is the one below the slots row
+            let candidates = app.descendants(matching: .any).matching(identifier: "tile").matching(NSPredicate(format: "label == %@", piece))
+            // the pool tile is the one below the slots
             let tile = candidates.allElementsBoundByIndex.first { $0.frame.minY > slot.frame.maxY + 20 }
-            XCTAssertNotNil(tile, "no pool tile \(letter); tiles: \(candidates.count)")
+            XCTAssertNotNil(tile, "no pool tile \(piece); tiles: \(candidates.count)")
             guard let tile else { return }
             tile.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
                 .press(forDuration: 0.05, thenDragTo: slot.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
         }
+    }
+
+    /// From a fresh launch: PIN, one patient, back in Paciente mode on their skill cards.
+    func openSkills(first: String, configure: () -> Void = {}) {
+        enterPIN("1234"); enterPIN("1234")
+        enterAdmin()
+        app.buttons["Nuevo paciente"].tap()
+        let fields = app.textFields
+        fields["Nombre"].tap(); fields["Nombre"].typeText(first)
+        fields["Apellido"].tap(); fields["Apellido"].typeText("Test")
+        fields["Edad"].tap(); fields["Edad"].typeText("7")
+        configure()
+        app.buttons["Guardar"].tap()
+        XCTAssertTrue(app.staticTexts["\(first) Test"].waitForExistence(timeout: 3))
+        app.segmentedControls.buttons["Paciente"].tap()
+        app.staticTexts[first].tap()
+        XCTAssertTrue(app.staticTexts["Hola, \(first)"].waitForExistence(timeout: 3))
     }
 
     func currentWord() -> String {
@@ -103,7 +125,7 @@ final class LectoBaseFlowUITests: XCTestCase {
         // Skill cards.
         app.staticTexts["Lucía"].tap()
         XCTAssertTrue(app.staticTexts["Hola, Lucía"].waitForExistence(timeout: 2))
-        XCTAssertEqual(app.staticTexts.matching(identifier: "Próximamente").count, 3)
+        XCTAssertEqual(app.staticTexts.matching(identifier: "Próximamente").count, 2)
         shot("05-tarjetas")
         app.buttons["skill-ordenaLetras"].tap()
 
@@ -243,6 +265,98 @@ final class LectoBaseFlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["PIN incorrecto"].waitForExistence(timeout: 2))
         enterPIN("5678")
         XCTAssertTrue(app.buttons["Nuevo paciente"].waitForExistence(timeout: 2))
+    }
+
+    func testSentenceEditor() {
+        enterPIN("1234"); enterPIN("1234")
+        enterAdmin()
+        app.buttons["Ajustes"].tap()
+        XCTAssertTrue(app.staticTexts["Frases por sesión: 10"].waitForExistence(timeout: 3))
+        app.buttons["Lista de frases (1)"].tap()
+        XCTAssertTrue(app.staticTexts["el sol sale."].waitForExistence(timeout: 2))
+
+        app.buttons["Añadir frase"].tap()
+        app.textFields["Frase"].tap(); app.textFields["Frase"].typeText("El Gato  Duerme .")
+        app.textFields["Toca y elige de 1 a 4 emojis"].tap(); app.textFields["Toca y elige de 1 a 4 emojis"].typeText("🐱😴")
+        app.segmentedControls.buttons["2"].tap()
+        shot("21-nueva-frase")
+        app.buttons["Guardar"].tap()
+        XCTAssertTrue(app.staticTexts["el gato duerme."].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["Nivel 2 (1)"].exists || app.staticTexts["NIVEL 2 (1)"].exists)
+
+        app.buttons["Añadir frase"].tap()
+        app.textFields["Frase"].tap(); app.textFields["Frase"].typeText("el gato duerme.")
+        app.textFields["Toca y elige de 1 a 4 emojis"].tap(); app.textFields["Toca y elige de 1 a 4 emojis"].typeText("🐈")
+        app.buttons["Guardar"].tap()
+        XCTAssertTrue(app.staticTexts["Esa frase ya está en la lista."].waitForExistence(timeout: 2))
+        app.buttons["Cancelar"].tap()
+        shot("22-lista-frases")
+        sleep(1)
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Lista de frases (2)"].waitForExistence(timeout: 2) || app.buttons["Lista de frases (2)"].exists)
+    }
+
+    func testSentenceGame() {
+        openSkills(first: "Pablo")
+        app.buttons["skill-ordenarPalabras"].tap()
+        XCTAssertTrue(app.staticTexts["Frase 1 de 1"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "tile").matching(NSPredicate(format: "label == '.'")).firstMatch.exists,
+                       "punctuation is off by default")
+        shot("23-frase")
+        place(["el", "sol", "sale"])
+        shot("24-frase-colocada")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(1)
+        shot("24b-frase-horizontal")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(1)
+        app.buttons["Pista"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["hint-emoji"].waitForExistence(timeout: 2))
+        shot("25-pista-frase")
+        app.buttons["Cerrar"].tap()
+        app.buttons["Continuar"].tap()
+        XCTAssertTrue(app.staticTexts["1 de 1 correctas"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["0 de 1 correctas sin pista"].exists)
+        XCTAssertTrue(app.staticTexts["Frases con pista:"].exists)
+        XCTAssertTrue(app.staticTexts["el sol sale"].exists)
+    }
+
+    func testEmptyLevelShowsMessage() {
+        openSkills(first: "Nora") {
+            let increment = self.app.steppers.firstMatch.buttons.element(boundBy: 1)
+            for _ in 0..<4 { increment.tap() }
+            XCTAssertTrue(self.app.staticTexts["Nivel de frases: 5"].exists)
+        }
+        app.buttons["skill-ordenarPalabras"].tap()
+        XCTAssertTrue(app.alerts["No hay frases del nivel 5. Añade frases en Admin."].waitForExistence(timeout: 3))
+        shot("26-nivel-vacio")
+        app.alerts.buttons["Aceptar"].tap()
+        XCTAssertFalse(app.staticTexts["Frase 1 de 1"].exists)
+    }
+
+    func testPunctuationOnAndProgress() {
+        openSkills(first: "Leo") {
+            let toggle = self.app.switches["Puntuación en las frases"]
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+            XCTAssertEqual(toggle.value as? String, "1")
+        }
+        app.buttons["skill-ordenarPalabras"].tap()
+        XCTAssertTrue(app.staticTexts["Frase 1 de 1"].waitForExistence(timeout: 3))
+        place(["el", "sol", "sale", "."])
+        shot("27-frase-puntuacion")
+        app.buttons["Continuar"].tap()
+        XCTAssertTrue(app.staticTexts["1 de 1 correctas"].waitForExistence(timeout: 3))
+        app.buttons["Volver"].tap()
+        XCTAssertTrue(app.staticTexts["Hola, Leo"].waitForExistence(timeout: 3))
+        sleep(1)
+        app.navigationBars.buttons.firstMatch.tap()
+        enterAdmin()
+        app.staticTexts["Leo Test"].tap()
+        let row = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'nivel 1 · con puntuación'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 3))
+        shot("28-progreso-frases")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Nivel 1'")).firstMatch.exists,
+                      "level mark in the chart")
     }
 
     func testNoWordsShowsMessage() {

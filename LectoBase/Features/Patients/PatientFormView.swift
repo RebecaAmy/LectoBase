@@ -34,6 +34,16 @@ struct PatientFormView: View {
                 } footer: {
                     Text("Es el nombre que se ve en el modo Paciente. Cámbialo si dos pacientes se llaman igual, por ejemplo «Lucía P.».")
                 }
+                Section {
+                    Stepper(value: $draft.sentenceLevel, in: SentenceRules.levels) {
+                        Text("Nivel de frases: \(draft.sentenceLevel)")
+                    }
+                    Toggle("Puntuación en las frases", isOn: $draft.sentencePunctuation)
+                } header: {
+                    Text("Ordenar las palabras")
+                } footer: {
+                    Text("Con puntuación, los signos (¿ ? ¡ ! . ,) también se colocan.")
+                }
                 if let error {
                     Section {
                         Text(error.message).foregroundStyle(.red)
@@ -65,8 +75,13 @@ struct PatientFormView: View {
                 patient.lastName = v.last
                 patient.age = v.age
                 patient.displayName = v.display
+                patient.sentenceLevel = v.level
+                patient.sentencePunctuation = v.punctuation
             } else {
-                context.insert(Patient(firstName: v.first, lastName: v.last, age: v.age, displayName: v.display))
+                let new = Patient(firstName: v.first, lastName: v.last, age: v.age, displayName: v.display)
+                new.sentenceLevel = v.level
+                new.sentencePunctuation = v.punctuation
+                context.insert(new)
             }
             try? context.save()
             dismiss()

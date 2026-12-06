@@ -54,4 +54,21 @@ final class PatientRulesTests: XCTestCase {
         XCTAssertEqual(ok.first, "Lucía"); XCTAssertEqual(ok.last, "Pérez"); XCTAssertEqual(ok.age, 7)
         XCTAssertEqual(ok.display, "Lucía")
     }
+
+    func testSentenceSettingsCopiedAndReturned() throws {
+        let patient = Patient(firstName: "Ana", lastName: "Gil", age: 8, displayName: "Ana")
+        patient.sentenceLevel = 4
+        patient.sentencePunctuation = true
+        let draft = PatientDraft(patient: patient)
+        XCTAssertEqual(draft.sentenceLevel, 4)
+        XCTAssertTrue(draft.sentencePunctuation)
+        let v = try PatientRules.validate(draft, otherDisplayNames: []).get()
+        XCTAssertEqual(v.level, 4)
+        XCTAssertTrue(v.punctuation)
+        XCTAssertEqual(PatientDraft().sentenceLevel, 1)
+        XCTAssertFalse(PatientDraft().sentencePunctuation)
+        var high = PatientDraft(patient: patient)
+        high.sentenceLevel = 9
+        XCTAssertEqual(try PatientRules.validate(high, otherDisplayNames: []).get().level, 5)
+    }
 }

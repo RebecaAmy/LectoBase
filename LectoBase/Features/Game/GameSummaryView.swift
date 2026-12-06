@@ -1,7 +1,8 @@
 import SwiftUI
 
-struct LetterGameSummaryView: View {
+struct GameSummaryView: View {
     let summary: SessionSummary
+    let kind: GameKind
     let onDone: () -> Void
 
     var body: some View {
@@ -15,11 +16,13 @@ struct LetterGameSummaryView: View {
                 .font(.title.weight(.semibold))
                 .foregroundStyle(.secondary)
             VStack(spacing: 8) {
-                if summary.hintedWords.isEmpty {
+                if summary.hinted.isEmpty {
                     Text("No se usó ninguna pista.")
                 } else {
-                    Text("Palabras con pista:").bold()
-                    Text(summary.hintedWords.joined(separator: ", "))
+                    Text(kind.hintedTitle).bold()
+                    // Sentences may contain commas, so they go one per line.
+                    Text(summary.hinted.joined(separator: kind == .letters ? ", " : "\n"))
+                        .multilineTextAlignment(.center)
                 }
             }
             .font(.title3)

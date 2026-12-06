@@ -125,8 +125,9 @@ struct HomeView: View {
                         Avatar(name: patient.displayName, size: 44)
                         VStack(alignment: .leading) {
                             Text(patient.fullName).font(.title3)
-                            Text(patient.displayName == patient.firstName ? "\(patient.age) años"
-                                 : "\(patient.age) años · se muestra como «\(patient.displayName)»")
+                            Text(patient.displayName == patient.firstName
+                                 ? "\(patient.age) años · nivel \(patient.sentenceLevel)"
+                                 : "\(patient.age) años · nivel \(patient.sentenceLevel) · se muestra como «\(patient.displayName)»")
                                 .foregroundStyle(.secondary)
                         }
                     }

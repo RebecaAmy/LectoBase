@@ -1,12 +1,12 @@
 import XCTest
 @testable import LectoBase
 
-final class LetterGameRoundTests: XCTestCase {
-    func makeRound() -> LetterGameRound {
+final class GameRoundTests: XCTestCase {
+    func makeRound() -> GameRound {
         var rng = SeededRNG(seed: 7)
-        return LetterGameRound(words: [WordEntry(text: "SOL", emoji: "☀️"),
-                                       WordEntry(text: "GATO", emoji: "🐱"),
-                                       WordEntry(text: "LUNA", emoji: "🌙")], rng: &rng)
+        return GameRound(items: [WordEntry(text: "SOL", emoji: "☀️"),
+                                 WordEntry(text: "GATO", emoji: "🐱"),
+                                 WordEntry(text: "LUNA", emoji: "🌙")].map(PuzzleItem.word), rng: &rng)
     }
 
     func testRoundSummary() {
@@ -21,10 +21,10 @@ final class LetterGameRoundTests: XCTestCase {
         XCTAssertFalse(round.isFinished)
         round.continueToNext() // LUNA left empty
         XCTAssertTrue(round.isFinished)
-        XCTAssertEqual(round.summary, SessionSummary(total: 3, correct: 2, correctWithoutHint: 1, hintedWords: ["GATO"]))
+        XCTAssertEqual(round.summary, SessionSummary(total: 3, correct: 2, correctWithoutHint: 1, hinted: ["GATO"]))
         XCTAssertEqual(round.results.map(\.placed), ["SOL", "GATO", "____"])
         XCTAssertEqual(round.results.map(\.usedHint), [false, true, false])
-        XCTAssertEqual(round.current.word, "LUNA", "current stays on the last puzzle once finished")
+        XCTAssertEqual(round.current.item.text, "LUNA", "current stays on the last puzzle once finished")
     }
 
     func testHintFlagIsPerWord() {
@@ -42,10 +42,10 @@ final class LetterGameRoundTests: XCTestCase {
     }
 }
 
-extension LetterGameRound {
+extension GameRound {
     mutating func fillCurrent(_ text: String) {
         for (slot, letter) in text.enumerated() {
-            guard let tile = current.poolTiles.first(where: { $0.letter == letter }) else { continue }
+            guard let tile = current.poolTiles.first(where: { $0.text == String(letter) }) else { continue }
             place(tileID: tile.id, inSlot: slot)
         }
     }

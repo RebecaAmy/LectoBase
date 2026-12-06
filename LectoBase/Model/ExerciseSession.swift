@@ -21,8 +21,13 @@ final class ExerciseSession {
     var correctWithoutHint: Int
     var results: [WordResult]
     var patient: Patient?
+    /// Sentence level played (nil for letters sessions and v1 history).
+    var level: Int? = nil
+    /// Punctuation setting played (nil for letters sessions and v1 history).
+    var punctuation: Bool? = nil
 
-    init(id: UUID = UUID(), date: Date, skill: Skill, total: Int, correct: Int, correctWithoutHint: Int, results: [WordResult]) {
+    init(id: UUID = UUID(), date: Date, skill: Skill, total: Int, correct: Int, correctWithoutHint: Int, results: [WordResult],
+         level: Int? = nil, punctuation: Bool? = nil) {
         self.id = id
         self.date = date
         self.skillRaw = skill.rawValue
@@ -30,6 +35,8 @@ final class ExerciseSession {
         self.correct = correct
         self.correctWithoutHint = correctWithoutHint
         self.results = results
+        self.level = level
+        self.punctuation = punctuation
     }
 
     var skill: Skill { Skill(rawValue: skillRaw) ?? .ordenaLetras }

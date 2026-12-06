@@ -10,6 +10,10 @@ final class Patient {
     /// What Paciente mode shows. Defaults to the first name.
     var displayName: String
     var createdAt: Date
+    /// Sentence level 1–5 for *Ordenar las palabras*.
+    var sentenceLevel: Int = 1
+    /// Whether punctuation marks are pieces in *Ordenar las palabras*.
+    var sentencePunctuation: Bool = false
     @Relationship(deleteRule: .cascade, inverse: \ExerciseSession.patient)
     var sessions: [ExerciseSession] = []
 

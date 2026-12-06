@@ -18,7 +18,7 @@ final class WordPickerTests: XCTestCase {
 
     func testPickEmpty() {
         var rng = SeededRNG(seed: 3)
-        XCTAssertEqual(WordPicker.pick(from: [], count: 10, rng: &rng), [])
+        XCTAssertEqual(WordPicker.pick(from: [WordEntry](), count: 10, rng: &rng), [])
     }
 
     func testStarterWordsAreValid() throws {
@@ -30,5 +30,15 @@ final class WordPickerTests: XCTestCase {
             XCTAssertEqual(ok.text, w.text, "starter word must already be normalized")
             XCTAssertTrue((3...7).contains(w.text.count), w.text)
         }
+    }
+
+    func testSentencePickerFiltersByLevel() {
+        let sentences = (0..<6).map { SentenceEntry(text: "frase \($0)", emojis: "🏠", level: $0 % 2 + 1) }
+        var rng = SeededRNG(seed: 5)
+        let picked = SentencePicker.pick(from: sentences, level: 2, count: 2, rng: &rng)
+        XCTAssertEqual(picked.count, 2)
+        XCTAssertTrue(picked.allSatisfy { $0.level == 2 })
+        XCTAssertEqual(Set(SentencePicker.pick(from: sentences, level: 1, count: 10, rng: &rng)), Set(sentences.filter { $0.level == 1 }))
+        XCTAssertEqual(SentencePicker.pick(from: sentences, level: 5, count: 10, rng: &rng), [])
     }
 }

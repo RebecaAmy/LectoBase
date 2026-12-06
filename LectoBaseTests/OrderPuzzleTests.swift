@@ -1,33 +1,33 @@
 import XCTest
 @testable import LectoBase
 
-final class LetterPuzzleTests: XCTestCase {
-    func make(_ word: String, seed: UInt64 = 1) -> LetterPuzzle {
+final class OrderPuzzleTests: XCTestCase {
+    func make(_ word: String, seed: UInt64 = 1) -> OrderPuzzle {
         var rng = SeededRNG(seed: seed)
-        return LetterPuzzle(word: word, emoji: "🏠", rng: &rng)
+        return OrderPuzzle(item: .word(WordEntry(text: word, emoji: "🏠")), rng: &rng)
     }
 
     func testScrambleNeverEqualsWord() {
         for seed in 0..<200 {
             let p = make("CASA", seed: UInt64(seed))
-            XCTAssertNotEqual(String(p.tiles.map(\.letter)), "CASA", "seed \(seed)")
-            XCTAssertEqual(p.tiles.map(\.letter).sorted(), Array("CASA").sorted())
+            XCTAssertNotEqual(p.tiles.map(\.text).joined(), "CASA", "seed \(seed)")
+            XCTAssertEqual(p.tiles.map(\.text).sorted(), "CASA".map(String.init).sorted())
         }
         let same = make("AA")
-        XCTAssertEqual(String(same.tiles.map(\.letter)), "AA")
+        XCTAssertEqual(same.tiles.map(\.text).joined(), "AA")
     }
 
     func testAccentedWordTiles() {
         let p = make("CAMIÓN")
         XCTAssertEqual(p.tiles.count, 6)
         XCTAssertEqual(p.slots.count, 6)
-        XCTAssertTrue(p.tiles.contains { $0.letter == "Ó" })
+        XCTAssertTrue(p.tiles.contains { $0.text == "Ó" })
     }
 
     func testRepeatedLettersInterchangeable() {
         var p = make("CASA")
-        let aTiles = p.tiles.filter { $0.letter == "A" }
-        let c = p.tiles.first { $0.letter == "C" }!, s = p.tiles.first { $0.letter == "S" }!
+        let aTiles = p.tiles.filter { $0.text == "A" }
+        let c = p.tiles.first { $0.text == "C" }!, s = p.tiles.first { $0.text == "S" }!
         p.place(tileID: c.id, inSlot: 0); p.place(tileID: s.id, inSlot: 2)
         p.place(tileID: aTiles[1].id, inSlot: 1); p.place(tileID: aTiles[0].id, inSlot: 3)
         XCTAssertTrue(p.isCorrect)
@@ -74,5 +74,18 @@ final class LetterPuzzleTests: XCTestCase {
         p.removeTile(fromSlot: 2)
         XCTAssertEqual(p.slots, [nil, nil, nil])
         XCTAssertEqual(p.poolTiles.map(\.id), t.map(\.id), "pool keeps original scrambled order")
+    }
+
+    func testRepeatedPiecesAreInterchangeable() {
+        let item = PuzzleItem(kind: .sentence, pieces: ["el", "niño", "y", "el", "perro"], emoji: "👦🐶")
+        var rng = SeededRNG(seed: 3)
+        var p = OrderPuzzle(item: item, rng: &rng)
+        let els = p.tiles.filter { $0.text == "el" }
+        p.place(tileID: els[1].id, inSlot: 0)
+        p.place(tileID: els[0].id, inSlot: 3)
+        for (slot, word) in [(1, "niño"), (2, "y"), (4, "perro")] {
+            p.place(tileID: p.poolTiles.first { $0.text == word }!.id, inSlot: slot)
+        }
+        XCTAssertTrue(p.isCorrect)
     }
 }

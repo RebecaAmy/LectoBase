@@ -7,12 +7,15 @@ struct SkillCardsView: View {
 
     @Environment(\.modelContext) private var context
     @Query(sort: \Word.text) private var words: [Word]
+    @Query private var sentences: [Sentence]
     @State private var game: GameLaunch?
     @State private var showNoWords = false
+    @State private var emptyLevel: Int?
 
     struct GameLaunch: Identifiable {
         let id = UUID()
-        let round: LetterGameRound
+        let kind: GameKind
+        let round: GameRound
     }
 
     var body: some View {
@@ -32,13 +35,37 @@ struct SkillCardsView: View {
         .alert("Añade palabras en Admin para jugar.", isPresented: $showNoWords) {
             Button("Aceptar", role: .cancel) {}
         }
+        .alert(emptyLevel.map { "No hay frases del nivel \($0). Añade frases en Admin." } ?? "",
+               isPresented: Binding(get: { emptyLevel != nil }, set: { if !$0 { emptyLevel = nil } })) {
+            Button("Aceptar", role: .cancel) {}
+        }
         .fullScreenCover(item: $game) { launch in
-            LetterGameView(patient: patient, round: launch.round)
+            OrderGameView(patient: patient, kind: launch.kind, round: launch.round)
         }
     }
 
     private func open(_ skill: Skill) {
-        guard skill == .ordenaLetras else { return }
+        switch skill {
+        case .ordenaLetras: openLetters()
+        case .ordenarPalabras: openSentences()
+        case .concienciaFonologica, .concienciaSilabica: return
+        }
+    }
+
+    private func openSentences() {
+        let settings = AppSettings.current(in: context)
+        var rng = SystemRandomNumberGenerator()
+        let picked = SentencePicker.pick(from: sentences.map(\.entry), level: patient.sentenceLevel,
+                                         count: settings.sentencesPerSession, rng: &rng)
+        guard !picked.isEmpty else {
+            emptyLevel = patient.sentenceLevel
+            return
+        }
+        let items = picked.map { PuzzleItem.sentence($0, punctuation: patient.sentencePunctuation) }
+        game = GameLaunch(kind: .sentences, round: GameRound(items: items, rng: &rng))
+    }
+
+    private func openLetters() {
         guard !words.isEmpty else {
             showNoWords = true
             return
@@ -46,7 +73,7 @@ struct SkillCardsView: View {
         let count = AppSettings.current(in: context).wordsPerSession
         var rng = SystemRandomNumberGenerator()
         let picked = WordPicker.pick(from: words.map { WordEntry(text: $0.text, emoji: $0.emoji) }, count: count, rng: &rng)
-        game = GameLaunch(round: LetterGameRound(words: picked, rng: &rng))
+        game = GameLaunch(kind: .letters, round: GameRound(items: picked.map(PuzzleItem.word), rng: &rng))
     }
 }
 

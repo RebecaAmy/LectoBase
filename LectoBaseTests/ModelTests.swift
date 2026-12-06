@@ -14,7 +14,7 @@ final class ModelTests: XCTestCase {
     func testSkillOrderAndAvailability() {
         XCTAssertEqual(Skill.allCases.map(\.title),
                        ["Ordena las letras", "Ordenar las palabras", "Conciencia fonológica", "Conciencia silábica"])
-        XCTAssertEqual(Skill.allCases.filter(\.isAvailable), [.ordenaLetras])
+        XCTAssertEqual(Skill.allCases.filter(\.isAvailable), [.ordenaLetras, .ordenarPalabras])
     }
 
     func testDeletingPatientDeletesSessions() throws {
@@ -55,5 +55,28 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(a.wordsPerSession, 10)
         XCTAssertFalse(a.didSeedWords)
         XCTAssertTrue(AppSettings.exists(in: context))
+    }
+
+    func testStarterSentencesAreValid() {
+        let all = StarterSentences.all
+        for (i, entry) in all.enumerated() {
+            let others = all.enumerated().filter { $0.offset != i }.map(\.element.text)
+            guard case .success(let ok) = SentenceRules.validate(text: entry.text, emojis: entry.emojis, existing: others) else {
+                return XCTFail("invalid starter sentence: \(entry.text)")
+            }
+            XCTAssertEqual(ok.text, entry.text, "starter text must be canonical")
+            XCTAssertEqual(ok.emojis, entry.emojis)
+            XCTAssertTrue(SentenceRules.levels.contains(entry.level))
+        }
+        func words(_ e: SentenceEntry) -> Int { SentenceRules.pieces(of: e.text).filter { !SentenceRules.punctuation.contains($0) }.count }
+        for level in 1...5 {
+            XCTAssertGreaterThanOrEqual(all.filter { $0.level == level }.count, 6, "level \(level)")
+        }
+        XCTAssertTrue(all.filter { $0.level == 1 }.allSatisfy { words($0) == 3 })
+        XCTAssertTrue(all.filter { $0.level == 2 }.allSatisfy { words($0) == 4 })
+        XCTAssertTrue(all.filter { $0.level == 3 }.allSatisfy { (5...6).contains(words($0)) })
+        XCTAssertTrue(all.contains { $0.level >= 2 && $0.text.hasPrefix("¿") && $0.text.hasSuffix("?") })
+        XCTAssertTrue(all.contains { $0.level >= 2 && SentenceRules.pieces(of: $0.text).contains("no") })
+        XCTAssertTrue(all.allSatisfy { [".", "?", "!"].contains(SentenceRules.pieces(of: $0.text).last ?? "") })
     }
 }

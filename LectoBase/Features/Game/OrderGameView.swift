@@ -1,14 +1,16 @@
 import SwiftUI
 import SwiftData
 
-/// *Ordena las letras*: drag the scrambled letters into the slots.
-/// Deliberately gives no feedback on whether letters are right.
-struct LetterGameView: View {
+/// An ordering game (*Ordena las letras*, *Ordenar las palabras*): drag the
+/// scrambled pieces into the slots. Deliberately gives no feedback on whether
+/// pieces are right.
+struct OrderGameView: View {
     let patient: Patient
+    let kind: GameKind
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @State private var round: LetterGameRound
+    @State private var round: GameRound
     @State private var summary: SessionSummary?
     @State private var showHint = false
     @State private var confirmExit = false
@@ -17,10 +19,11 @@ struct LetterGameView: View {
     @State private var slotFrames: [Int: CGRect] = [:]
     @State private var drag: (tileID: Int, translation: CGSize)?
 
-    private let space = "letterGame"
+    private let space = "orderGame"
 
-    init(patient: Patient, round: LetterGameRound) {
+    init(patient: Patient, kind: GameKind, round: GameRound) {
         self.patient = patient
+        self.kind = kind
         _round = State(initialValue: round)
     }
 
@@ -28,7 +31,7 @@ struct LetterGameView: View {
         NavigationStack {
             Group {
                 if let summary {
-                    LetterGameSummaryView(summary: summary) { dismiss() }
+                    GameSummaryView(summary: summary, kind: kind) { dismiss() }
                 } else {
                     game
                 }
@@ -39,7 +42,7 @@ struct LetterGameView: View {
                         Button("Salir") { confirmExit = true }
                     }
                     ToolbarItem(placement: .principal) {
-                        Text("Palabra \(round.currentIndex + 1) de \(round.count)")
+                        Text("\(kind.progressLabel) \(round.currentIndex + 1) de \(round.count)")
                             .font(.title2.bold())
                     }
                 }
@@ -52,7 +55,7 @@ struct LetterGameView: View {
             Button("Salir", role: .destructive) { dismiss() }
             Button("Seguir jugando", role: .cancel) {}
         }
-        .sheet(isPresented: $showHint) { HintView(emoji: round.current.emoji) }
+        .sheet(isPresented: $showHint) { HintView(emoji: round.current.item.emoji, kind: kind) }
         .alert("No se pudo guardar el ejercicio.", isPresented: $saveFailed) {
             Button("Aceptar", role: .cancel) {}
         }
@@ -63,13 +66,15 @@ struct LetterGameView: View {
     private var game: some View {
         GeometryReader { geo in
             let puzzle = round.current
-            let size = tileSize(for: puzzle.slots.count, width: geo.size.width)
+            let metrics = TileMetrics.make(kind: kind, puzzle: puzzle, width: geo.size.width)
             VStack(spacing: 0) {
                 Spacer()
-                slotsRow(puzzle, size: size)
+                slotsRow(puzzle, metrics)
+                    .padding(.horizontal, TileMetrics.sidePadding / 2)
                     .zIndex(dragIsFromSlot ? 1 : 0)
                 Spacer()
-                poolRow(puzzle, size: size)
+                poolRow(puzzle, metrics)
+                    .padding(.horizontal, TileMetrics.sidePadding / 2)
                     .zIndex(dragIsFromSlot ? 0 : 1)
                 Spacer()
                 buttons
@@ -87,19 +92,13 @@ struct LetterGameView: View {
         return round.current.slots.contains(id)
     }
 
-    private func tileSize(for count: Int, width: CGFloat) -> CGFloat {
-        let spacing: CGFloat = 14
-        let available = width - 64 - CGFloat(max(count - 1, 0)) * spacing
-        return max(44, min(110, available / CGFloat(max(count, 1))))
-    }
-
-    private func slotsRow(_ puzzle: LetterPuzzle, size: CGFloat) -> some View {
-        HStack(spacing: 14) {
+    private func slotsRow(_ puzzle: OrderPuzzle, _ m: TileMetrics) -> some View {
+        WrapLayout(spacing: TileMetrics.spacing, lineSpacing: TileMetrics.spacing) {
             ForEach(puzzle.slots.indices, id: \.self) { slot in
                 ZStack {
-                    EmptySpotView(size: size)
+                    EmptySpotView(width: m.slotWidth, height: m.height)
                     if let tile = puzzle.tile(inSlot: slot) {
-                        draggableTile(tile, size: size)
+                        draggableTile(tile, m, width: min(m.tileWidths[tile.id], m.slotWidth))
                     }
                 }
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(space)) } action: { slotFrames[slot] = $0 }
@@ -109,24 +108,24 @@ struct LetterGameView: View {
         }
     }
 
-    /// The pool keeps every tile's original spot, so letters don't jump around.
-    private func poolRow(_ puzzle: LetterPuzzle, size: CGFloat) -> some View {
+    /// The pool keeps every tile's original spot, so pieces don't jump around.
+    private func poolRow(_ puzzle: OrderPuzzle, _ m: TileMetrics) -> some View {
         let inPool = Set(puzzle.poolTiles.map(\.id))
-        return HStack(spacing: 14) {
+        return WrapLayout(spacing: TileMetrics.spacing, lineSpacing: TileMetrics.spacing) {
             ForEach(puzzle.tiles) { tile in
                 ZStack {
-                    EmptySpotView(size: size, dashed: false)
+                    EmptySpotView(width: m.tileWidths[tile.id], height: m.height, dashed: false)
                     if inPool.contains(tile.id) {
-                        draggableTile(tile, size: size)
+                        draggableTile(tile, m, width: m.tileWidths[tile.id])
                     }
                 }
             }
         }
     }
 
-    private func draggableTile(_ tile: LetterTile, size: CGFloat) -> some View {
+    private func draggableTile(_ tile: PuzzleTile, _ m: TileMetrics, width: CGFloat) -> some View {
         let isDragged = drag?.tileID == tile.id
-        return LetterTileView(letter: tile.letter, size: size)
+        return TileView(text: tile.text, width: width, height: m.height, fontSize: m.fontSize)
             .scaleEffect(isDragged ? 1.1 : 1)
             .offset(isDragged ? drag!.translation : .zero)
             .zIndex(isDragged ? 1 : 0)
@@ -135,7 +134,7 @@ struct LetterGameView: View {
                 DragGesture(minimumDistance: 0, coordinateSpace: .named(space))
                     .onChanged { value in drag = (tile.id, value.translation) }
                     .onEnded { value in drop(tileID: tile.id, at: value.location, moved: value.translation) })
-            .accessibilityLabel(String(tile.letter))
+            .accessibilityLabel(tile.text)
             .accessibilityIdentifier("tile")
     }
 
@@ -180,7 +179,11 @@ struct LetterGameView: View {
         round.continueToNext()
         guard round.isFinished else { return }
         do {
-            try SessionRecorder.save(round: round, patient: patient, date: .now, in: context)
+            let sentences = kind == .sentences
+            try SessionRecorder.save(round: round, skill: kind.skill, patient: patient,
+                                     level: sentences ? patient.sentenceLevel : nil,
+                                     punctuation: sentences ? patient.sentencePunctuation : nil,
+                                     date: .now, in: context)
         } catch {
             saveFailed = true
         }
@@ -196,12 +199,15 @@ private struct TrailingIconLabelStyle: LabelStyle {
 
 private struct HintView: View {
     let emoji: String
+    let kind: GameKind
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         VStack(spacing: 40) {
-            Text(emoji)
-                .font(.system(size: 220))
+            Text(emoji.map(String.init).joined(separator: " "))
+                .font(.system(size: kind == .letters ? 220 : 160))
+                .lineLimit(1)
+                .minimumScaleFactor(0.3)
                 .accessibilityIdentifier("hint-emoji")
             Button("Cerrar") { dismiss() }
                 .font(.title.bold())
