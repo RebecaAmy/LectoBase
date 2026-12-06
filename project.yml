@@ -28,6 +28,12 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         UIApplicationSupportsIndirectInputEvents: true
+        UIAppFonts:
+          - RedHatDisplay-SemiBold.ttf
+          - RedHatDisplay-Bold.ttf
+          - Commissioner-Regular.ttf
+          - Commissioner-SemiBold.ttf
+          - SourceCodePro-SemiBold.ttf
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lectobase.app
